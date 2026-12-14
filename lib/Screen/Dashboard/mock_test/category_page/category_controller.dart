@@ -1,4 +1,5 @@
 
+import 'package:flutter/cupertino.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_navigation/src/extension_navigation.dart';
 import 'package:get/get_rx/src/rx_types/rx_types.dart';
@@ -20,7 +21,9 @@ class CategoryController extends GetxController {
   @override
   void onInit() {
     super.onInit();
-    getCategory();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      getCategory();
+    });
   }
 
   void getCategory() {

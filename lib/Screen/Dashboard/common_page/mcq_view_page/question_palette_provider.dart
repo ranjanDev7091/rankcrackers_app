@@ -1,5 +1,4 @@
 import 'dart:async';
-
 import '../../../../cbt_api/cbt_api.dart';
 import '../../../../constants/rs_u.dart';
 import 'question_palette_model.dart';

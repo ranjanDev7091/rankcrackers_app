@@ -1,5 +1,4 @@
 import 'dart:math';
-
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 class RSColor {
@@ -30,6 +29,14 @@ class RSColor {
     begin: Alignment.topCenter,
     end: Alignment.bottomCenter,
   );
+
+  ////////////////////////////////
+
+  static const Color cbtNewPrimary = Color(0xFF003D67);
+
+  static const Color cbtNewPrimarySoft = Color(0xFF0D9488);
+
+  //////////////////////////////////////
 
   static Color transparent = Color(0x00000000);
   static Color cboPrimaryDark = Color(0xff00386a);

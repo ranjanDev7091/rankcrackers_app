@@ -1,15 +1,10 @@
 
 import 'package:rank_crackers/Screen/Profile/profile_model.dart';
-
+import 'package:rank_crackers/constants/rs_u.dart';
 import '../../cbt_api/cbt_api.dart';
 import '../../db/cache/preference_handler.dart';
 
 class ProfileProvider {
-  static const String getProfileUrl =
-      "https://test-apis.workobservers.com/master-api/user-profile";
-
-  static const String editProfileUrl =
-      "https://test-apis.workobservers.com/master-api/edit-profile";
 
   void getProfile({
     required Function(ProfileModel profile) onSuccess,
@@ -18,7 +13,7 @@ class ProfileProvider {
     final token = await prefHandler.getLoginToken();
 
     CbtRequest(
-      url: getProfileUrl,
+      url:RSUrls.getProfile,
       data: {
         "CBT_REQUEST_DATA": {
           "PR_TOKEN": token,
@@ -50,7 +45,7 @@ class ProfileProvider {
     final token = await prefHandler.getLoginToken();
 
     CbtRequest(
-      url: editProfileUrl,
+      url: RSUrls.editProfile,
       data: {
         "CBT_REQUEST_DATA": {
           "PR_TOKEN": token,

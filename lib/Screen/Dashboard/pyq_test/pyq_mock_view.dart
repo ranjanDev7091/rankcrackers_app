@@ -32,7 +32,7 @@ class _PYQViewState extends State<PYQView> {
 
   final List<Map<String, String>> testBannerItems = [
     {
-      "image": "assets/Images/Advertisement1.jpg",
+      "image": "assets/Images/Advertisement1.png",
       "title": "SSC Test Series",
       "subtitle": "Practice chapter-wise and full length mock tests",
     },
@@ -137,17 +137,17 @@ class _PYQViewState extends State<PYQView> {
     return Scaffold(
         backgroundColor: const Color(0xffF6F8F8),
         appBar: AppBar(
-          backgroundColor: RSColor.cbtTeal,
+          backgroundColor: RSColor.cbtNewPrimary.withOpacity(0.4),
           elevation: 0,
           scrolledUnderElevation: 0,
           leading: InkWell(
             onTap: () => Get.back(),
-            child: const Icon(Icons.arrow_back_ios_new_rounded, color: Colors.white),
+            child: const Icon(Icons.arrow_back_ios_new_rounded, color: Colors.black),
           ),
           centerTitle: true,
           title: RSText(
             "Previous Years Questions",
-            style: TStyle.f16_B.styleWith(color: Colors.white, fontWeight: FontWeight.w700),
+            style: TStyle.f16_B.styleWith(color: Colors.black, fontWeight: FontWeight.w700),
           ),
         ),
         body: SingleChildScrollView(
@@ -161,8 +161,8 @@ class _PYQViewState extends State<PYQView> {
                   itemBuilder: (context, index, realIndex) {
                     return _adsBanner(
                       image: testBannerItems[index]["image"]!,
-                      title: testBannerItems[index]["title"]!,
-                      subtitle: testBannerItems[index]["subtitle"]!,
+                      //title: testBannerItems[index]["title"]!,
+                     // subtitle: testBannerItems[index]["subtitle"]!,
                     );
                   },
                   options: CarouselOptions(
@@ -215,7 +215,7 @@ class _PYQViewState extends State<PYQView> {
                   padding: EdgeInsets.only(top: 100),
                   child: Center(
                     child: CircularProgressIndicator(
-                      color: RSColor.cbtTeal,
+                      color: RSColor.cbtNewPrimary,
                     ),
                   ),
                 );
@@ -367,7 +367,7 @@ class _PYQViewState extends State<PYQView> {
                   if (bottomSheetController.isLoading.value) {
                     return const Center(
                       child: CircularProgressIndicator(
-                        color: RSColor.cbtTeal,
+                        color: RSColor.cbtNewPrimary,
                       ),
                     );
                   }
@@ -414,7 +414,7 @@ class _PYQViewState extends State<PYQView> {
                             vertical: 14,
                           ),
                           decoration: BoxDecoration(
-                            color: const Color(0xffF8FAFB),
+                            color: RSColor.cbtNewPrimarySoft.withOpacity(0.2),
                             borderRadius: BorderRadius.circular(16),
                             border: Border.all(
                               color: RSColor.cbtTeal.withOpacity(0.08),
@@ -481,7 +481,7 @@ class _PYQViewState extends State<PYQView> {
         margin: const EdgeInsets.only(bottom: 12),
         padding: const EdgeInsets.all(14),
         decoration: BoxDecoration(
-          color: RSColor.white.withOpacity(0.7),
+          color: RSColor.cbtNewPrimarySoft.withOpacity(0.2),
           borderRadius: BorderRadius.circular(18),
           border: Border.all(
             color: RSColor.cbtTeal.withOpacity(0.08),
@@ -555,65 +555,141 @@ class _PYQViewState extends State<PYQView> {
     );
   }
 
+  // Widget _adsBanner({
+  //   required String image,
+  //   String? title,
+  //   String? subtitle,
+  // }) {
+  //   return Container(
+  //     margin: const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
+  //     decoration: BoxDecoration(
+  //       borderRadius: BorderRadius.circular(18),
+  //       boxShadow: [
+  //         BoxShadow(
+  //           color: Colors.black.withOpacity(0.15),
+  //           blurRadius: 12,
+  //           offset: const Offset(0, 6),
+  //         ),
+  //       ],
+  //     ),
+  //     child: ClipRRect(
+  //       borderRadius: BorderRadius.circular(18),
+  //       child: Stack(
+  //         children: [
+  //           Positioned.fill(
+  //             child: Image.asset(image, fit: BoxFit.cover),
+  //           ),
+  //           Positioned.fill(
+  //             child: Container(
+  //               decoration: BoxDecoration(
+  //                 gradient: LinearGradient(
+  //                   colors: [
+  //                     Colors.black.withOpacity(0.4),
+  //                     Colors.transparent,
+  //                   ],
+  //                   begin: Alignment.bottomLeft,
+  //                   end: Alignment.topRight,
+  //                 ),
+  //               ),
+  //             ),
+  //           ),
+  //           if (title != null)
+  //             Positioned(
+  //               left: 16,
+  //               bottom: 16,
+  //               right: 16,
+  //               child: Column(
+  //                 crossAxisAlignment: CrossAxisAlignment.start,
+  //                 children: [
+  //                   RSText(
+  //                     title,
+  //                     style: TStyle.f18_B.styleWith(
+  //                       color: Colors.white,
+  //                       fontWeight: FontWeight.w700,
+  //                     ),
+  //                   ),
+  //                   if (subtitle != null) ...[
+  //                     const SizedBox(height: 4),
+  //                     RSText(
+  //                       subtitle,
+  //                       style: TStyle.f12_M.styleWith(
+  //                         color: Colors.white.withOpacity(0.9),
+  //                       ),
+  //                     ),
+  //                   ],
+  //                 ],
+  //               ),
+  //             ),
+  //         ],
+  //       ),
+  //     ),
+  //   );
+  // }
+
   Widget _adsBanner({
     required String image,
     String? title,
     String? subtitle,
   }) {
     return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
+      width: double.infinity,
+      margin: const EdgeInsets.symmetric(horizontal: 4, vertical: 6),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(18),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.15),
-            blurRadius: 12,
-            offset: const Offset(0, 6),
+            color: Colors.black.withOpacity(0.12),
+            blurRadius: 8,
+            offset: const Offset(0, 4),
           ),
         ],
       ),
       child: ClipRRect(
         borderRadius: BorderRadius.circular(18),
         child: Stack(
+          fit: StackFit.expand,
           children: [
-            Positioned.fill(
-              child: Image.asset(image, fit: BoxFit.cover),
+            // 1. Base Image
+            Image.asset(
+              image,
+              fit: BoxFit.fill,
             ),
-            Positioned.fill(
-              child: Container(
+
+            if (title != null || subtitle != null)
+              Container(
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
-                    colors: [
-                      Colors.black.withOpacity(0.4),
-                      Colors.transparent,
-                    ],
+                    colors: [Colors.black.withOpacity(0.65), Colors.transparent],
                     begin: Alignment.bottomLeft,
                     end: Alignment.topRight,
                   ),
                 ),
               ),
-            ),
-            if (title != null)
+
+            if (title != null || subtitle != null)
               Positioned(
                 left: 16,
                 bottom: 16,
                 right: 16,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
                   children: [
-                    RSText(
-                      title,
-                      style: TStyle.f18_B.styleWith(
-                        color: Colors.white,
-                        fontWeight: FontWeight.w700,
+                    if (title != null)
+                      RSText(
+                        title,
+                        style: TStyle.f18_B.styleWith(
+                          color: Colors.white,
+                          fontWeight: FontWeight.w800,
+                        ),
                       ),
-                    ),
                     if (subtitle != null) ...[
                       const SizedBox(height: 4),
                       RSText(
                         subtitle,
                         style: TStyle.f12_M.styleWith(
-                          color: Colors.white.withOpacity(0.9),
+                          color: Colors.white.withOpacity(0.95),
+
                         ),
                       ),
                     ],
@@ -625,6 +701,7 @@ class _PYQViewState extends State<PYQView> {
       ),
     );
   }
+
 }
 
 

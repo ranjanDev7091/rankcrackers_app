@@ -43,4 +43,17 @@ mixin AppFontsNeo {
 
   static const String gopherThin = 'GopherThin';
 
+  // Play font
+  static const String playRegular = 'PlayRegular';
+  static const String playBold = 'PlayBold';
+
+}
+
+mixin AppFontsPjs {
+   static const String pjsRegular = 'PlusJakartaSansRegular';
+  static const String pjsBold = 'PlusJakartaSansBold';
+  static const String pjsSemiBold = 'PlusJakartaSansSemiBold';
+  static const String pjsMedium = 'PlusJakartaSansMedium';
+  static const String pjsLight = 'PlusJakartaSansLight';
+  static const String pjsThin = 'PlusJakartaSansThin';
 }

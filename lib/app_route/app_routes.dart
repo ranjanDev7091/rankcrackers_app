@@ -27,6 +27,18 @@ abstract class Routes {
   static const RESULT_VIEW = _Paths.RESULT_VIEW;
   static const SOLUTION_VIEW = _Paths.SOLUTION_VIEW;
   static const USER_PROFILE = _Paths.USER_PROFILE;
+  static const OLYMPIAD = _Paths.OLYMPIAD;
+  static const OLYMPIAD_DETAILS = _Paths.OLYMPIAD_DETAILS;
+  static const OLYMPIAD_PARTICIPATION = _Paths.OLYMPIAD_PARTICIPATION;
+  static const OLYMPIAD_SUCCESS = _Paths.OLYMPIAD_SUCCESS;
+  static const OLYMPIAD_REGISTERED_DETAILS = _Paths.OLYMPIAD_REGISTERED_DETAILS;
+  static const OLYMPIAD_INSTRUCTIONS = _Paths.OLYMPIAD_INSTRUCTIONS;
+  static const OLYMPIAD_QUIZ = _Paths.OLYMPIAD_QUIZ;
+  static const OLYMPIAD_RESULT = _Paths.OLYMPIAD_RESULT;
+  static const OLYMPIAD_REVIEW = _Paths.OLYMPIAD_REVIEW;
+  static const SHORT_VIDEO = _Paths.SHORT_VIDEO;
+
+
 
 
 
@@ -57,5 +69,17 @@ abstract class _Paths {
   static const RESULT_VIEW = '/result_view';
   static const SOLUTION_VIEW = '/solution_view';
   static const USER_PROFILE= '/user_profile';
+  static const OLYMPIAD = '/olympiad';
+  static const OLYMPIAD_DETAILS = '/olympiad_detail';
+  static const OLYMPIAD_PARTICIPATION = '/olympiad_participation';
+  static const OLYMPIAD_SUCCESS = '/olympiad_success';
+  static const OLYMPIAD_REGISTERED_DETAILS = '/olympiad_registered_details';
+  static const OLYMPIAD_INSTRUCTIONS = '/olympiad_instructions';
+  static const OLYMPIAD_QUIZ = '/olympiad_quiz';
+  static const OLYMPIAD_RESULT = '/olympiad_result';
+  static const OLYMPIAD_REVIEW = '/olympiad_review';
+  static const SHORT_VIDEO = '/short_video';
+
+
 
 }

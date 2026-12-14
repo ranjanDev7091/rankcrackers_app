@@ -12,7 +12,7 @@ class SplashController extends GetxController {
   }
 
   Future<void> navigateToView() async {
-    Future.delayed(const Duration(seconds: 1), () async {
+    Future.delayed(const Duration(seconds:2), () async {
       if (await prefHandler.isLogIn()) {
           //Get.offAllNamed(Routes.HOME_MOBILE);
           Get.offAllNamed(Routes.DASHBOARD);

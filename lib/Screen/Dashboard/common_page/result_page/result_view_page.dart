@@ -170,7 +170,7 @@ class ResultView extends StatelessWidget {
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
         gradient: LinearGradient(
-          colors: [RSColor.cbtTeal, RSColor.cbtGreenAccent.withOpacity(0.90)],
+          colors: [RSColor.cbtNewPrimary, RSColor.cbtGreenAccent.withOpacity(0.90)],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
@@ -462,7 +462,7 @@ class ResultView extends StatelessWidget {
                     const SizedBox(height: 10),
                     _legendTile(
                       color: Colors.deepOrange,
-                      title: "Negative Marks",
+                      title: "Negative",
                       value:
                       "${controller.result.value?.negativeMarks.toStringAsFixed(2) ?? "0.00"}",
                     ),
@@ -661,15 +661,33 @@ class ResultView extends StatelessWidget {
                   },
 
                   borderRadius: BorderRadius.circular(16),
+
+                  // child: Container(
+                  //   height: 52,
+                  //   decoration: BoxDecoration(
+                  //     color: RSColor.cbtTeal,
+                  //     borderRadius: BorderRadius.circular(16),
+                  //   ),
+                  //   child: Center(
+                  //     child: RSText(
+                  //       "Re-Attempt",
+                  //       style: TStyle.f14_B.styleWith(
+                  //         fontWeight: FontWeight.w700,
+                  //         color: Colors.white,
+                  //       ),
+                  //     ),
+                  //   ),
+                  // ),
+
                   child: Container(
                     height: 52,
                     decoration: BoxDecoration(
-                      color: RSColor.cbtTeal,
+                      color: RSColor.cbtNewPrimary.withOpacity(0.8),
                       borderRadius: BorderRadius.circular(16),
                     ),
                     child: Center(
                       child: RSText(
-                        "Re-Attempt",
+                        "Re-Attempt (${controller.result.value?.reAttemptedCount ?? 0})",
                         style: TStyle.f14_B.styleWith(
                           fontWeight: FontWeight.w700,
                           color: Colors.white,
@@ -677,6 +695,7 @@ class ResultView extends StatelessWidget {
                       ),
                     ),
                   ),
+
                 ),
               ),
             ],
@@ -809,7 +828,7 @@ class ResultView extends StatelessWidget {
             height: 8,
             width: 8,
             decoration: BoxDecoration(
-              color: RSColor.cbtTeal,
+              color: RSColor.cbtNewPrimary,
               shape: BoxShape.circle,
             ),
           ),

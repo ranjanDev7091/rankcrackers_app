@@ -20,20 +20,20 @@ const InstructionView({super.key});
     return Scaffold(
       backgroundColor: const Color(0xffF6F8F8),
       appBar: AppBar(
-        backgroundColor: RSColor.cbtTeal,
+        backgroundColor: RSColor.cbtNewPrimary.withOpacity(0.4),
         elevation: 0,
         leading: InkWell(
           onTap: () => Get.back(),
           child: const Icon(
             Icons.arrow_back_ios_new_rounded,
-            color: Colors.white,
+            color: Colors.black,size: 20,
           ),
         ),
         centerTitle: true,
         title: RSText(
           "Instructions",
           style: TStyle.f16_B.styleWith(
-            color: Colors.white,
+            color: Colors.black,
             fontWeight: FontWeight.w700,
           ),
         ),
@@ -48,8 +48,8 @@ const InstructionView({super.key});
               decoration: BoxDecoration(
                 gradient: LinearGradient(
                   colors: [
-                    RSColor.cbtTeal,
-                    RSColor.cbtGreenAccent.withOpacity(0.85),
+                    RSColor.cbtNewPrimary.withOpacity(0.5),
+                    RSColor.cbtGreenAccent.withOpacity(0.5),
                   ],
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
@@ -62,7 +62,7 @@ const InstructionView({super.key});
                   RSText(
                 controller.test.prTitle ?? "" ,
                     style: TStyle.f18_B.styleWith(
-                      color: Colors.white,
+                      color: Colors.black,
                       fontWeight: FontWeight.w700,
                     ),
                   ),
@@ -70,7 +70,7 @@ const InstructionView({super.key});
                   RSText(
                       "${controller.test.prCategory ?? ""} • ${controller.test.prSubCategory ?? ""}",
                     style: TStyle.f12_M.styleWith(
-                      color: Colors.white.withOpacity(0.92),
+                      color: Colors.black.withOpacity(0.92),
                     ),
                   ),
                 ],
@@ -86,6 +86,7 @@ const InstructionView({super.key});
                   _instructionTile("Total Time", "${controller.test.prDuration ?? "0"} Minutes"),
                   // _instructionTile("Marks Per Question", "1 Mark"),
                    _instructionTile("Marks Per Question", "+1"),
+                   _instructionTile("Negative Mark", "1/4"),
                    //_instructionTile("Negative Marking", "No"),
 
                   // _instructionTile(
@@ -151,7 +152,7 @@ const InstructionView({super.key});
               height: 52,
               child: ElevatedButton(
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: RSColor.cbtTeal,
+                  backgroundColor: RSColor.cbtNewPrimary.withOpacity(0.8),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(14),
                   ),
@@ -181,7 +182,7 @@ const InstructionView({super.key});
                 },
 
                 child: RSText(
-                  "Start Test",
+                  "Test",
                   style: TStyle.f14_B.styleWith(
                     color: Colors.white,
                     fontWeight: FontWeight.w700,

@@ -15,6 +15,7 @@ import '../../app_route/app_pages.dart';
 import '../../constants/rs_c.dart';
 import '../../constants/rs_im.dart';
 import '../../widget/rs_t_i_b.dart';
+import '../../widget/styles/fonts.dart';
 import '../../widget/styles/rs_style.dart';
 
 class RegisterView extends StatelessWidget {
@@ -738,8 +739,7 @@ class _RegisterViewState extends GetView<RegisterController> {
                                                           ),
                                                           fontWeight:
                                                               FontWeight.w800,
-                                                          fontFamily:
-                                                              "Montserrat",
+                                                      fontFamily: AppFontsNeo.playBold,
                                                         ),
                                                   ),
                                                 ),
@@ -1234,7 +1234,7 @@ class _RegisterViewState extends GetView<RegisterController> {
 
   Widget mdLayout({required BuildContext context}) {
     return Scaffold(
-      backgroundColor: Color(0xffF5FFF7),
+      backgroundColor: RSColor.cbtNewPrimarySoft,
       body: SingleChildScrollView(
         child: Column(
           children: [
@@ -1245,15 +1245,55 @@ class _RegisterViewState extends GetView<RegisterController> {
                     height: Get.height,
                     child: Stack(
                       children: [
-                        Container(
-                          width: Get.width,
-                          height: Get.height,
-                          decoration: BoxDecoration(color: RSColor.primary),
+                      Container(
+                      width: Get.width,
+                      height: Get.height,
+                      decoration: const BoxDecoration(
+                        gradient: LinearGradient(
+                          colors: [RSColor.cbtNewPrimarySoft, RSColor.cbtNewPrimary],
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                        ),
+                      ),
+                      child: Image.asset(
+                        "assets/Images/login_background.png",
+                        fit: BoxFit.cover,
+                      ),
+                    ),
+
+                        Positioned(
+                          top:20,
+                          left: 20,
                           child: Image.asset(
-                            "assets/Images/AndroidBackground.png",
-                            fit: BoxFit.cover,
+                            "assets/Images/login_page_image1.png",
+                            height: 120,
+                            fit: BoxFit.contain,
                           ),
                         ),
+
+                        Positioned(
+                          top:-20,
+                          right: -30,
+                          child: Image.asset(
+                            "assets/Images/login_page_image2.png",
+                            height: 160,
+                            fit: BoxFit.contain,
+                          ),
+                        ),
+
+                    // Positioned(
+                    //   top: 60,
+                    //   left: 0,
+                    //   right: 0,
+                    //   child: Center(
+                    //     child: Image.asset(
+                    //       "assets/Images/logo.png",
+                    //       height: 125,
+                    //       fit: BoxFit.contain,
+                    //     ),
+                    //   ),
+                    // ),
+
 
                         Positioned(
                           top: 170,
@@ -1261,7 +1301,7 @@ class _RegisterViewState extends GetView<RegisterController> {
                           left: 30,
                           child: Center(
                             child: Container(
-                              height: 590,
+                              // height:controller.isBackLogin.value?590:453,
                               width: 450,
                               decoration: BoxDecoration(
                                 borderRadius: BorderRadius.circular(28),
@@ -1275,19 +1315,19 @@ class _RegisterViewState extends GetView<RegisterController> {
                                 ),
                                 boxShadow: [
                                   BoxShadow(
-                                    color: Colors.black.withOpacity(0.08),
+                                    color: Colors.black.withOpacity(0.05),
                                     blurRadius: 30,
                                     spreadRadius: 2,
-                                    offset: Offset(0, 14),
+                                    offset: const Offset(0, 14),
                                   ),
                                   BoxShadow(
-                                    color: Color(0xff10808C).withOpacity(0.06),
+                                    color: RSColor.cbtNewPrimary.withOpacity(0.15), // Updated shadow color
                                     blurRadius: 18,
-                                    offset: Offset(0, 8),
+                                    offset: const Offset(0, 8),
                                   ),
                                 ],
                                 border: Border.all(
-                                  color: Color(0xff10808C).withOpacity(0.10),
+                                  color: RSColor.cbtNewPrimary.withOpacity(0.20), // Updated border color
                                   width: 1,
                                 ),
                               ),
@@ -1305,9 +1345,7 @@ class _RegisterViewState extends GetView<RegisterController> {
                                         width: 100,
                                         decoration: BoxDecoration(
                                           shape: BoxShape.circle,
-                                          color: Color(
-                                            0xff46A765,
-                                          ).withOpacity(0.05),
+                                          color: RSColor.cbtNewPrimary.withOpacity(0.10), // Updated inner decoration circle
                                         ),
                                       ),
                                     ),
@@ -1404,6 +1442,776 @@ class _RegisterViewState extends GetView<RegisterController> {
     );
   }
 
+
+
+  // Widget _loginSection({required BuildContext context}) {
+  //   return Padding(
+  //     padding: const EdgeInsets.only(top: 10),
+  //     child: Column(
+  //       crossAxisAlignment: CrossAxisAlignment.start,
+  //       children: [
+  //         Expanded(
+  //           child: Center(
+  //             child: SizedBox(
+  //               height: 190,
+  //               width: 190,
+  //               child: ClipRect(
+  //                 child: Image.asset(
+  //                   "assets/Images/logo.png",
+  //                   fit: BoxFit.cover,
+  //                 ),
+  //               ),
+  //             ),
+  //           ),
+  //         ),
+  //         Center(
+  //           child: Padding(
+  //             padding: const EdgeInsets.only(bottom: 15),
+  //             child: RSText(
+  //               "Aspirant Login",
+  //               style: TStyle.f24_R.styleWith(
+  //                 color: Color(0xff10808C),
+  //                 fontWeight: FontWeight.w800,
+  //                 fontFamily: "Montserrat",
+  //               ),
+  //             ),
+  //           ),
+  //         ),
+  //         RSText(
+  //           "UserId",
+  //           style: TStyle.f14_M.styleWith(
+  //             color: Color(0xff10808C),
+  //             fontWeight: FontWeight.w700,
+  //             fontFamily: "Montserrat",
+  //           ),
+  //         ),
+  //         SizedBox(height: 6),
+  //
+  //         _premiumField(
+  //           child: SizedBox(
+  //             height: 50,
+  //             child: RSIText(
+  //               hintText: "",
+  //               valueText: controller.userNameController.text,
+  //               controller: controller.userNameController,
+  //               borderRadius: 14,
+  //               keyboardType: TextInputType.text,
+  //               autofocus: false,
+  //               inputFormatters: [LengthLimitingTextInputFormatter(100)],
+  //               prefixIcon: Icon(
+  //                 Icons.person_outline_rounded,
+  //                 color: Color(0xff10808C),
+  //               ),
+  //             ),
+  //           ),
+  //         ),
+  //
+  //         SizedBox(height: 12),
+  //
+  //         RSText(
+  //           "Password",
+  //           style: TStyle.f14_M.styleWith(
+  //             color: Color(0xff10808C),
+  //             fontWeight: FontWeight.w700,
+  //             fontFamily: "Montserrat",
+  //           ),
+  //         ),
+  //         SizedBox(height: 6),
+  //
+  //         Obx(
+  //           () => _premiumField(
+  //             child: SizedBox(
+  //               height: 50,
+  //               child: RSIText(
+  //                 hintText: "",
+  //                 valueText: controller.passController.value.text,
+  //                 controller: controller.passController.value,
+  //                 borderRadius: 14,
+  //                 keyboardType: TextInputType.visiblePassword,
+  //                 autofocus: false,
+  //                 obscureText: controller.obsecureText.value,
+  //                 inputFormatters: [LengthLimitingTextInputFormatter(100)],
+  //                 prefixIcon: Icon(
+  //                   Icons.lock_outline_rounded,
+  //                   color: Color(0xff10808C),
+  //                 ),
+  //                 sufixIcon: InkWell(
+  //                   child: controller.obsecureText.value
+  //                       ? Icon(Icons.visibility_off, color: Color(0xff10808C))
+  //                       : Icon(Icons.visibility, color: Color(0xff10808C)),
+  //                   onTap: () {
+  //                     controller.obsecureText.value =
+  //                         !controller.obsecureText.value;
+  //                     controller.update();
+  //                   },
+  //                 ),
+  //               ),
+  //             ),
+  //           ),
+  //         ),
+  //
+  //         SizedBox(height: 8),
+  //
+  //         Row(
+  //           mainAxisAlignment: MainAxisAlignment.end,
+  //           children: [
+  //             InkWell(
+  //               onTap: () {
+  //                 controller.isForgetPassword.value = true;
+  //               },
+  //               child: RSText(
+  //                 "Forgot Password ?",
+  //                 style: TStyle.f14_M.styleWith(
+  //                   color: RSColor.error.withOpacity(0.6),
+  //                   fontWeight: FontWeight.w700,
+  //                   fontFamily: "Montserrat",
+  //                 ),
+  //               ),
+  //             ),
+  //           ],
+  //         ),
+  //
+  //         SizedBox(height: 14),
+  //
+  //         InkWell(
+  //           onTap: () {
+  //             controller.login(context: context);
+  //           },
+  //           child: MouseRegion(
+  //             onEnter: (_) => controller.isHover.value = true,
+  //             onExit: (_) => controller.isHover.value = false,
+  //             child: Obx(
+  //               () => AnimatedContainer(
+  //                 duration: Duration(milliseconds: 220),
+  //                 height: 50,
+  //                 width: double.infinity,
+  //                 decoration: BoxDecoration(
+  //                   borderRadius: BorderRadius.circular(16),
+  //                   gradient: LinearGradient(
+  //                     colors: controller.isHover.value
+  //                         ? [Color(0xff0C6E77), Color(0xff39A17A)]
+  //                         : [Color(0xff10808C), Color(0xff46A765)],
+  //                   ),
+  //                   boxShadow: [
+  //                     BoxShadow(
+  //                       color: Color(
+  //                         0xff10808C,
+  //                       ).withOpacity(controller.isHover.value ? 0.28 : 0.20),
+  //                       blurRadius: controller.isHover.value ? 16 : 12,
+  //                       offset: Offset(0, 8),
+  //                     ),
+  //                   ],
+  //                 ),
+  //                 child: Material(
+  //                   color: Colors.transparent,
+  //                   child: InkWell(
+  //                     borderRadius: BorderRadius.circular(16),
+  //                     onTap: () => controller.login(context: context),
+  //                     child: Center(
+  //                       child: RSText(
+  //                         "Login",
+  //                         style: TStyle.f18_B.style.copyWith(
+  //                           color: Colors.white,
+  //                           fontWeight: FontWeight.w700,
+  //                           fontFamily: "Montserrat",
+  //                         ),
+  //                       ),
+  //                     ),
+  //                   ),
+  //                 ),
+  //               ),
+  //             ),
+  //           ),
+  //         ),
+  //
+  //         SizedBox(height: 20),
+  //
+  //         _premiumOutlineButton(
+  //           text: "Login with Phone number",
+  //           onTap: () {
+  //             controller.isPhoneLogin.value = true;
+  //             controller.isOtpView.value = false;
+  //           },
+  //         ),
+  //
+  //         SizedBox(height: 15),
+  //
+  //         Padding(
+  //           padding: const EdgeInsets.only(bottom: 12),
+  //           child: Row(
+  //             mainAxisAlignment: MainAxisAlignment.center,
+  //             children: [
+  //               RSText(
+  //                 "Don't have an Account?  ",
+  //                 style: TStyle.f14_M.style.copyWith(
+  //                   color: Color(0xff10808C).withOpacity(0.70),
+  //                   fontFamily: "Montserrat",
+  //                 ),
+  //               ),
+  //               InkWell(
+  //                 onTap: () {
+  //                   controller.userNameController.clear();
+  //                   controller.emailController.clear();
+  //                   controller.phoneController.value.clear();
+  //                   controller.passController.value.clear();
+  //                   controller.passwordcontroller.value.clear();
+  //                   controller.isSignup.value = true;
+  //                 },
+  //                 child: RSText(
+  //                   "Sign Up",
+  //                   style: TStyle.f14_B.style.copyWith(
+  //                     color: Color(0xff10808C),
+  //                     fontFamily: "Montserrat",
+  //                   ),
+  //                 ),
+  //               ),
+  //             ],
+  //           ),
+  //         ),
+  //       ],
+  //     ),
+  //   );
+  // }
+
+  // Widget _loginSection({required BuildContext context}) {
+  //   return Padding(
+  //     padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 0),
+  //     child: Column(
+  //       mainAxisSize: MainAxisSize.min,
+  //       crossAxisAlignment: CrossAxisAlignment.stretch,
+  //       children: [
+  //         const SizedBox(height: 10),
+  //
+  //         Center(
+  //           child: Column(
+  //             children: [
+  //               RSText(
+  //                 "Aspirant Login",
+  //                 style: TStyle.f24_R.styleWith(
+  //                   color: RSColor.cbtTeal,
+  //                   fontWeight: FontWeight.w800,
+  //                   fontFamily: "Montserrat",
+  //                 ),
+  //               ),
+  //               const SizedBox(height: 6),
+  //               RSText(
+  //                 "Login to continue your preparation",
+  //                 style: TStyle.f14_M.styleWith(
+  //                   color: Colors.grey.shade500,
+  //                   fontFamily: "Montserrat",
+  //                 ),
+  //               ),
+  //             ],
+  //           ),
+  //         ),
+  //         const SizedBox(height: 24),
+  //
+  //         // 2. User ID Label (Updated Color)
+  //         RSText(
+  //           "User ID",
+  //           style: TStyle.f14_B.styleWith(
+  //             color: RSColor.cbtNewPrimary, // Naya Mint-Green Text Color
+  //             fontWeight: FontWeight.w700,
+  //             fontFamily: "Montserrat",
+  //           ),
+  //         ),
+  //         const SizedBox(height: 8),
+  //
+  //         // User ID Field (Box Border Color Fixed)
+  //         _premiumField(
+  //           child: Container(
+  //             height: 50,
+  //             decoration: BoxDecoration(
+  //               borderRadius: BorderRadius.circular(14),
+  //               border: Border.all(color: RSColor.cbtNewPrimarySoft, width: 1.5), // Naya Light Mint Border
+  //             ),
+  //             child: RSIText(
+  //               hintText: "Enter your User ID",
+  //               valueText: controller.userNameController.text,
+  //               controller: controller.userNameController,
+  //               borderRadius: 14,
+  //               keyboardType: TextInputType.text,
+  //               autofocus: false,
+  //               inputFormatters: [LengthLimitingTextInputFormatter(100)],
+  //               prefixIcon: const Icon(
+  //                 Icons.person_outline_rounded,
+  //                 color: RSColor.cbtNewPrimary, // Naya Icon Color
+  //               ),
+  //             ),
+  //           ),
+  //         ),
+  //         const SizedBox(height: 16),
+  //
+  //         // 3. Password Label (Updated Color)
+  //         RSText(
+  //           "Password",
+  //           style: TStyle.f14_B.styleWith(
+  //             color: RSColor.cbtNewPrimary, // Naya Mint-Green Text Color
+  //             fontWeight: FontWeight.w700,
+  //             fontFamily: "Montserrat",
+  //           ),
+  //         ),
+  //         const SizedBox(height: 8),
+  //
+  //         // Password Field (Box Border Color Fixed)
+  //         Obx(
+  //               () => _premiumField(
+  //             child: Container(
+  //               height: 50,
+  //               decoration: BoxDecoration(
+  //                 borderRadius: BorderRadius.circular(14),
+  //                 border: Border.all(color: RSColor.cbtNewPrimarySoft, width: 1.5), // Naya Light Mint Border
+  //               ),
+  //               child: RSIText(
+  //                 hintText: "Enter your Password",
+  //                 valueText: controller.passController.value.text,
+  //                 controller: controller.passController.value,
+  //                 borderRadius: 14,
+  //                 keyboardType: TextInputType.visiblePassword,
+  //                 autofocus: false,
+  //                 obscureText: controller.obsecureText.value,
+  //                 inputFormatters: [LengthLimitingTextInputFormatter(100)],
+  //                 prefixIcon: const Icon(
+  //                   Icons.lock_outline_rounded,
+  //                   color: RSColor.cbtNewPrimary, // Naya Icon Color
+  //                 ),
+  //                 sufixIcon: InkWell(
+  //                   child: Icon(
+  //                     controller.obsecureText.value
+  //                         ? Icons.visibility_off_outlined
+  //                         : Icons.visibility_outlined,
+  //                     color: Colors.grey.shade400,
+  //                   ),
+  //                   onTap: () {
+  //                     controller.obsecureText.value = !controller.obsecureText.value;
+  //                     controller.update();
+  //                   },
+  //                 ),
+  //               ),
+  //             ),
+  //           ),
+  //         ),
+  //         const SizedBox(height: 10),
+  //
+  //         // 4. Forgot Password (Updated Color)
+  //         Align(
+  //           alignment: Alignment.centerRight,
+  //           child: InkWell(
+  //             onTap: () {
+  //               controller.isForgetPassword.value = true;
+  //             },
+  //             child: RSText(
+  //               "Forgot Password?",
+  //               style: TStyle.f14_B.styleWith(
+  //                 color: RSColor.cbtNewPrimary, // Naya Mint-Green Text Color
+  //                 fontWeight: FontWeight.w700,
+  //                 fontFamily: "Montserrat",
+  //               ),
+  //             ),
+  //           ),
+  //         ),
+  //         const SizedBox(height: 24),
+  //
+  //         // 5. Login Button (Updated Background Color)
+  //         InkWell(
+  //           onTap: () {
+  //             controller.login(context: context);
+  //           },
+  //           child: MouseRegion(
+  //             onEnter: (_) => controller.isHover.value = true,
+  //             onExit: (_) => controller.isHover.value = false,
+  //             child: Obx(
+  //                   () => AnimatedContainer(
+  //                 duration: const Duration(milliseconds: 220),
+  //                 height: 50,
+  //                 width: double.infinity,
+  //                 decoration: BoxDecoration(
+  //                   borderRadius: BorderRadius.circular(16),
+  //                   color: controller.isHover.value
+  //                       ? RSColor.cbtTeal
+  //                       : RSColor.cbtNewPrimary,
+  //                   boxShadow: [
+  //                     BoxShadow(
+  //                       color: RSColor.cbtNewPrimary.withOpacity(0.3),
+  //                       blurRadius: 12,
+  //                       offset: const Offset(0, 6),
+  //                     ),
+  //                   ],
+  //                 ),
+  //                 child: Material(
+  //                   color: Colors.transparent,
+  //                   child: Row(
+  //                     mainAxisAlignment: MainAxisAlignment.center,
+  //                     children: [
+  //                       RSText(
+  //                         "Login",
+  //                         style: TStyle.f16_B.styleWith(
+  //                           color: Colors.white,
+  //                           fontWeight: FontWeight.w700,
+  //                           fontFamily: "Montserrat",
+  //                         ),
+  //                       ),
+  //                       const SizedBox(width: 8),
+  //                       const Icon(Icons.arrow_forward, color: Colors.white, size: 20),
+  //                     ],
+  //                   ),
+  //                 ),
+  //               ),
+  //             ),
+  //           ),
+  //         ),
+  //         const SizedBox(height: 24),
+  //
+  //         // 6. OR Divider
+  //         // Row(
+  //         //   children: [
+  //         //     Expanded(child: Divider(color: Colors.grey.shade300, thickness: 1)),
+  //         //     Padding(
+  //         //       padding: const EdgeInsets.symmetric(horizontal: 10),
+  //         //       child: RSText(
+  //         //         "OR",
+  //         //         style: TStyle.f12_M.styleWith(color: Colors.grey.shade400),
+  //         //       ),
+  //         //     ),
+  //         //     Expanded(child: Divider(color: Colors.grey.shade300, thickness: 1)),
+  //         //   ],
+  //         // ),
+  //         // const SizedBox(height: 24),
+  //
+  //         // 7. Login with Phone Number Button (Updated Border & Text Color)
+  //         // InkWell(
+  //         //   onTap: () {
+  //         //     controller.isPhoneLogin.value = true;
+  //         //     controller.isOtpView.value = false;
+  //         //   },
+  //         //   borderRadius: BorderRadius.circular(16),
+  //         //   child: Container(
+  //         //     height: 50,
+  //         //     width: double.infinity,
+  //         //     decoration: BoxDecoration(
+  //         //       borderRadius: BorderRadius.circular(16),
+  //         //       border: Border.all(color: RSColor.cbtNewPrimarySoft, width: 1.5), // Naya Light Mint Border
+  //         //       color: Colors.transparent,
+  //         //     ),
+  //         //     child: Row(
+  //         //       mainAxisAlignment: MainAxisAlignment.center,
+  //         //       children: [
+  //         //         const Icon(Icons.phone_android_outlined, color: RSColor.cbtNewPrimary, size: 20),
+  //         //         const SizedBox(width: 8),
+  //         //         RSText(
+  //         //           "Login with Phone Number",
+  //         //           style: TStyle.f14_B.styleWith(
+  //         //             color: RSColor.cbtNewPrimary, // Naya Text Color
+  //         //             fontWeight: FontWeight.w700,
+  //         //             fontFamily: "Montserrat",
+  //         //           ),
+  //         //         ),
+  //         //       ],
+  //         //     ),
+  //         //   ),
+  //         // ),
+  //         // const SizedBox(height: 24),
+  //
+  //         // 8. Sign Up Link (Updated Text Color)
+  //         Row(
+  //           mainAxisAlignment: MainAxisAlignment.center,
+  //           children: [
+  //             RSText(
+  //               "Don't have an account?  ",
+  //               style: TStyle.f14_M.styleWith(
+  //                 color: Colors.grey.shade500,
+  //                 fontFamily: "Montserrat",
+  //               ),
+  //             ),
+  //             InkWell(
+  //               onTap: () {
+  //                 controller.userNameController.clear();
+  //                 controller.emailController.clear();
+  //                 controller.phoneController.value.clear();
+  //                 controller.passController.value.clear();
+  //                 controller.passwordcontroller.value.clear();
+  //                 controller.isSignup.value = true;
+  //               },
+  //               child: RSText(
+  //                 "Sign Up",
+  //                 style: TStyle.f14_B.styleWith(
+  //                   color: RSColor.cbtNewPrimary, // Naya Mint-Green Text Color
+  //                   fontWeight: FontWeight.w700,
+  //                   fontFamily: "Montserrat",
+  //                 ),
+  //               ),
+  //             ),
+  //           ],
+  //         ),
+  //         const SizedBox(height: 10), // Scroll safety margin
+  //       ],
+  //     ),
+  //   );
+  // }
+
+  Widget _loginSection({required BuildContext context}) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 0),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          const SizedBox(height: 10),
+          Center(
+            child: SizedBox(
+              height:110, 
+              child: Image.asset(
+                "assets/Images/logo.png",
+                fit: BoxFit.contain,
+              ),
+            ),
+          ),
+          const SizedBox(height: 16),
+
+          Center(
+            child: Column(
+              children: [
+                RSText(
+                  "Aspirant Login",
+                  style: PjsStyle.f24_R.styleWith(
+                    color: RSColor.cbtNewPrimary,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+                const SizedBox(height: 6),
+                RSText(
+                  "Login to continue your preparation",
+                  style: PjsStyle.f12_M.styleWith(
+                    color: Colors.grey.shade500,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 28),
+
+          RSText(
+            "USER ID",
+            style: PjsStyle.f12_B.styleWith(
+              color: RSColor.cbtNewPrimary,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+          const SizedBox(height: 8),
+
+          _premiumField(
+            child: Container(
+              height: 50,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(color: RSColor.cbtNewPrimarySoft.withOpacity(0.4), width: 1.2), // Teal border
+              ),
+              child: RSIText(
+                hintText: "Enter your User ID",
+                valueText: controller.userNameController.text,
+                controller: controller.userNameController,
+                borderRadius: 12,
+                keyboardType: TextInputType.text,
+                autofocus: false,
+                inputFormatters: [LengthLimitingTextInputFormatter(100)],
+                prefixIcon: const Icon(
+                  Icons.person_outline_rounded,
+                  color:Colors.teal
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(height: 16),
+
+          RSText(
+            "PASSWORD",
+            style: PjsStyle.f12_B.styleWith(
+              color: RSColor.cbtNewPrimary,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+          const SizedBox(height: 8),
+          Obx(
+                () => _premiumField(
+              child: Container(
+                height: 50,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(color: RSColor.cbtNewPrimarySoft.withOpacity(0.4), width: 1.2), // Teal border
+                ),
+                child: RSIText(
+                  hintText: "Enter your Password",
+                  valueText: controller.passController.value.text,
+                  controller: controller.passController.value,
+                  borderRadius: 12,
+                  keyboardType: TextInputType.visiblePassword,
+                  autofocus: false,
+                  obscureText: controller.obsecureText.value,
+                  inputFormatters: [LengthLimitingTextInputFormatter(100)],
+                  prefixIcon: const Icon(
+                    Icons.lock_outline_rounded,
+                    color:Color(0xFF0D9488)
+                  ),
+                  sufixIcon: InkWell(
+                    child: Icon(
+                      controller.obsecureText.value
+                          ? Icons.visibility_off_outlined
+                          : Icons.visibility_outlined,
+                      color: Colors.grey.shade400,
+                    ),
+                    onTap: () {
+                      controller.obsecureText.value = !controller.obsecureText.value;
+                      controller.update();
+                    },
+                  ),
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(height: 12),
+
+          Align(
+            alignment: Alignment.centerRight,
+            child: InkWell(
+              onTap: () {
+                controller.isForgetPassword.value = true;
+              },
+              child: RSText(
+                "Forgot Password?",
+                style: PjsStyle.f12_B.styleWith(
+                  color : RSColor.cbtNewPrimarySoft ,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(height: 24),
+
+          InkWell(
+            onTap: () {
+              controller.login(context: context);
+            },
+            child: MouseRegion(
+              onEnter: (_) => controller.isHover.value = true,
+              onExit: (_) => controller.isHover.value = false,
+              child: Obx(
+                    () => AnimatedContainer(
+                  duration: const Duration(milliseconds: 220),
+                  height: 50,
+                  width: double.infinity,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(12),
+                    color: Color(0xFF0D9488),
+                    boxShadow: [
+                      if (controller.isHover.value)
+                        BoxShadow(
+                          color: RSColor.cbtNewPrimarySoft.withOpacity(0.3),
+                          blurRadius: 12,
+                          offset: const Offset(0, 6),
+                        ),
+                    ],
+                  ),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      RSText(
+                        "Login",
+                        style: PjsStyle.f16_B.styleWith(
+                          color: Colors.white,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      const Icon(Icons.arrow_forward, color: Colors.white, size: 20),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(height: 24),
+
+          Row(
+            children: [
+              Expanded(child: Divider(color: Colors.grey.shade300, thickness: 1)),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 10),
+                child: RSText(
+                  "OR",
+                  style: PjsStyle.f12_B.styleWith(color: Colors.grey.shade400),
+                ),
+              ),
+              Expanded(child: Divider(color: Colors.grey.shade300, thickness: 1)),
+            ],
+          ),
+           const SizedBox(height:16),
+          // InkWell(
+          //   onTap: () {
+          //     controller.isPhoneLogin.value = true;
+          //     controller.isOtpView.value = false;
+          //   },
+          //   borderRadius: BorderRadius.circular(12),
+          //   child: Container(
+          //     height: 50,
+          //     width: double.infinity,
+          //     decoration: BoxDecoration(
+          //       borderRadius: BorderRadius.circular(12),
+          //       border: Border.all(color: RSColor.cbtNewPrimarySoft.withOpacity(0.4), width: 1.2), // Teal border
+          //       color: Colors.transparent,
+          //     ),
+          //     child: Row(
+          //       mainAxisAlignment: MainAxisAlignment.center,
+          //       children: [
+          //         const Icon(Icons.phone_android_outlined, color: RSColor.cbtNewPrimarySoft, size: 20), // Teal icon
+          //         const SizedBox(width: 8),
+          //         RSText(
+          //           "Login with Phone Number",
+          //           style: PjsStyle.f14_B.styleWith(
+          //             color: RSColor.cbtNewPrimary, // Dark blue text
+          //             fontWeight: FontWeight.w700,
+          //           ),
+          //         ),
+          //       ],
+          //     ),
+          //   ),
+          // ),
+          // const SizedBox(height: 28),
+
+          // 9. Sign Up Link
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              RSText(
+                "Don't have an account?  ",
+                style: PjsStyle.f12_M.styleWith(
+                  color: Colors.grey.shade500,
+                ),
+              ),
+              InkWell(
+                onTap: () {
+                  controller.userNameController.clear();
+                  controller.emailController.clear();
+                  controller.phoneController.value.clear();
+                  controller.passController.value.clear();
+                  controller.passwordcontroller.value.clear();
+                  controller.isSignup.value = true;
+                },
+                child: RSText(
+                  "Sign Up",
+                  style: PjsStyle.f12_B.styleWith(
+                    color: RSColor.cbtNewPrimarySoft,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 10),
+        ],
+      ),
+    );
+  }
+
   Widget _shimmerUI() {
     return Column(
       children: [
@@ -1464,86 +2272,269 @@ class _RegisterViewState extends GetView<RegisterController> {
     );
   }
 
-  Widget _loginSection({required BuildContext context}) {
-    return Padding(
-      padding: const EdgeInsets.only(top: 10),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Expanded(
-            child: Center(
-              child: SizedBox(
-                height: 190,
-                width: 190,
-                child: ClipRect(
-                  child: Image.asset(
-                    "assets/Images/logo.png",
-                    fit: BoxFit.cover,
-                  ),
-                ),
-              ),
-            ),
-          ),
-          Center(
-            child: Padding(
-              padding: const EdgeInsets.only(bottom: 15),
-              child: RSText(
-                "Aspirant Login",
-                style: TStyle.f24_R.styleWith(
-                  color: Color(0xff10808C),
-                  fontWeight: FontWeight.w800,
-                  fontFamily: "Montserrat",
-                ),
-              ),
-            ),
-          ),
-          RSText(
-            "UserId",
-            style: TStyle.f14_M.styleWith(
-              color: Color(0xff10808C),
-              fontWeight: FontWeight.w700,
-              fontFamily: "Montserrat",
-            ),
-          ),
-          SizedBox(height: 6),
+  // Widget _signupSection() {
+  //   return Column(
+  //     mainAxisAlignment: MainAxisAlignment.center,
+  //     children: [
+  //       Expanded(
+  //         child: Center(
+  //           child: SizedBox(
+  //             height: 190,
+  //             width: 190,
+  //             child: ClipRect(
+  //               child: Image.asset("assets/Images/logo.png", fit: BoxFit.cover),
+  //             ),
+  //           ),
+  //         ),
+  //       ),
+  //       RSText(
+  //         "Create Account",
+  //         style: TStyle.f24_R.styleWith(
+  //           color: Color(0xff10808C),
+  //           fontWeight: FontWeight.w800,
+  //           fontFamily: "Montserrat",
+  //         ),
+  //       ),
+  //       SizedBox(height: 18),
+  //
+  //       _premiumField(
+  //         child: SizedBox(
+  //           height: 50,
+  //           child: RSIText(
+  //             hintText: "Full Name",
+  //             valueText: controller.userNameController.text,
+  //             controller: controller.userNameController,
+  //             borderRadius: 14,
+  //             keyboardType: TextInputType.text,
+  //             autofocus: false,
+  //             inputFormatters: [LengthLimitingTextInputFormatter(100)],
+  //             prefixIcon: Icon(
+  //               Icons.person_outline_rounded,
+  //               color: Color(0xff10808C),
+  //             ),
+  //           ),
+  //         ),
+  //       ),
+  //       SizedBox(height: 12),
+  //
+  //       _premiumField(
+  //         child: SizedBox(
+  //           height: 50,
+  //           child: RSIText(
+  //             hintText: "Email",
+  //             valueText: controller.emailController.text,
+  //             controller: controller.emailController,
+  //             borderRadius: 14,
+  //             keyboardType: TextInputType.text,
+  //             autofocus: false,
+  //             inputFormatters: [LengthLimitingTextInputFormatter(100)],
+  //             prefixIcon: Icon(Icons.email_outlined, color: Color(0xff10808C)),
+  //           ),
+  //         ),
+  //       ),
+  //
+  //
+  //       SizedBox(height: 12),
+  //
+  //       _premiumField(
+  //         child: SizedBox(
+  //           height: 50,
+  //           child: RSIText(
+  //             hintText: "Mobile Number",
+  //             valueText: controller.phoneController.value.text,
+  //             controller: controller.phoneController.value,
+  //             borderRadius: 14,
+  //             keyboardType: TextInputType.number,
+  //             autofocus: false,
+  //             inputFormatters: [LengthLimitingTextInputFormatter(100)],
+  //             prefixIcon: Icon(Icons.phone, color: Color(0xff10808C)),
+  //           ),
+  //         ),
+  //       ),
+  //
+  //       SizedBox(height: 12),
+  //
+  //       _premiumField(
+  //         child: SizedBox(
+  //           height: 50,
+  //           child: RSIText(
+  //             hintText: "Password",
+  //             valueText: controller.passController.value.text,
+  //             controller: controller.passController.value,
+  //             borderRadius: 14,
+  //             keyboardType: TextInputType.text,
+  //             autofocus: false,
+  //             inputFormatters: [LengthLimitingTextInputFormatter(100)],
+  //             prefixIcon: Icon(Icons.lock, color: Color(0xff10808C)),
+  //           ),
+  //         ),
+  //       ),
+  //       SizedBox(height: 12),
+  //
+  //       _premiumField(
+  //         child: SizedBox(
+  //           height: 50,
+  //           child: RSIText(
+  //             hintText: "Confirm Password",
+  //             valueText: controller.passwordcontroller.value.text,
+  //             controller: controller.passwordcontroller.value,
+  //             borderRadius: 14,
+  //             keyboardType: TextInputType.text,
+  //             autofocus: false,
+  //             inputFormatters: [LengthLimitingTextInputFormatter(100)],
+  //             prefixIcon: Icon(Icons.check_box, color: Color(0xff10808C)),
+  //           ),
+  //         ),
+  //       ),
+  //       SizedBox(height: 18),
+  //
+  //       // _premiumPrimaryButton(text: "Sign Up", onTap: () {
+  //       //
+  //       //   controller.isSignup.value=false;
+  //       //
+  //       // }),
+  //
+  //       _premiumPrimaryButton(
+  //         text: "Sign Up",
+  //         onTap: () {
+  //           controller.signUpUser();
+  //         },
+  //       ),
+  //
+  //       SizedBox(height: 10),
+  //       TextButton(
+  //         onPressed: () {
+  //           controller.userNameController.clear();
+  //           controller.emailController.clear();
+  //           controller.phoneController.value.clear();
+  //           controller.passController.value.clear();
+  //           controller.passwordcontroller.value.clear();
+  //           controller.isSignup.value = false;
+  //         },
+  //         child: RSText(
+  //           "Back to Login",
+  //           style: TStyle.f14_M.styleWith(
+  //             color: RSColor.cbtTeal,
+  //             fontWeight: FontWeight.w700,
+  //             fontFamily: "Montserrat",
+  //           ),
+  //         ),
+  //       ),
+  //
+  //       SizedBox(height: 10),
+  //     ],
+  //   );
+  // }
 
+  Widget _signupSection() {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 0),
+      child: Column(
+        mainAxisSize:MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisAlignment: MainAxisAlignment.center, // Form ko vertical center me rakhne ke liye
+        children: [
+          const SizedBox(height: 5),
+
+          // 1. Heading
+          Center(
+            child: RSText(
+              "Create Account",
+              style: TStyle.f24_R.styleWith(
+                color: RSColor.cbtTeal, // Dark Mint/Teal color
+                fontWeight: FontWeight.w800,
+                fontFamily: "Montserrat",
+              ),
+            ),
+          ),
+          const SizedBox(height: 20), // Spacing kam kar di gayi hai overflow rokne ke liye
+
+          // 2. Full Name Field
           _premiumField(
-            child: SizedBox(
-              height: 50,
+            child: Container(
+              height: 48, // 50 ki jagah 48 kiya hai UI balance ke liye
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(14),
+                border: Border.all(color: RSColor.cbtNewPrimarySoft, width: 1.5),
+              ),
               child: RSIText(
-                hintText: "",
+                hintText: "Full Name",
                 valueText: controller.userNameController.text,
                 controller: controller.userNameController,
                 borderRadius: 14,
                 keyboardType: TextInputType.text,
                 autofocus: false,
                 inputFormatters: [LengthLimitingTextInputFormatter(100)],
-                prefixIcon: Icon(
+                prefixIcon: const Icon(
                   Icons.person_outline_rounded,
-                  color: Color(0xff10808C),
+                  color: RSColor.cbtNewPrimary,
                 ),
               ),
             ),
           ),
+          const SizedBox(height: 12),
 
-          SizedBox(height: 12),
-
-          RSText(
-            "Password",
-            style: TStyle.f14_M.styleWith(
-              color: Color(0xff10808C),
-              fontWeight: FontWeight.w700,
-              fontFamily: "Montserrat",
+          // 3. Email Field
+          _premiumField(
+            child: Container(
+              height: 48,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(14),
+                border: Border.all(color: RSColor.cbtNewPrimarySoft, width: 1.5),
+              ),
+              child: RSIText(
+                hintText: "Email",
+                valueText: controller.emailController.text,
+                controller: controller.emailController,
+                borderRadius: 14,
+                keyboardType: TextInputType.emailAddress,
+                autofocus: false,
+                inputFormatters: [LengthLimitingTextInputFormatter(100)],
+                prefixIcon: const Icon(
+                  Icons.person_outline_rounded,
+                  color: RSColor.cbtNewPrimary,
+                ),
+              ),
             ),
           ),
-          SizedBox(height: 6),
+          const SizedBox(height: 12),
 
+          // 4. Mobile Number Field
+          _premiumField(
+            child: Container(
+              height: 48,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(14),
+                border: Border.all(color: RSColor.cbtNewPrimarySoft, width: 1.5),
+              ),
+              child: RSIText(
+                hintText: "Mobile Number",
+                valueText: controller.phoneController.value.text,
+                controller: controller.phoneController.value,
+                borderRadius: 14,
+                keyboardType: TextInputType.number,
+                autofocus: false,
+                inputFormatters: [LengthLimitingTextInputFormatter(100)],
+                prefixIcon: const Icon(
+                  Icons.person_outline_rounded,
+                  color: RSColor.cbtNewPrimary,
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(height: 12),
+
+          // 5. Password Field
           Obx(
-            () => _premiumField(
-              child: SizedBox(
-                height: 50,
+                () => _premiumField(
+              child: Container(
+                height: 48,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(14),
+                  border: Border.all(color: RSColor.cbtNewPrimarySoft, width: 1.5),
+                ),
                 child: RSIText(
-                  hintText: "",
+                  hintText: "Password",
                   valueText: controller.passController.value.text,
                   controller: controller.passController.value,
                   borderRadius: 14,
@@ -1551,17 +2542,47 @@ class _RegisterViewState extends GetView<RegisterController> {
                   autofocus: false,
                   obscureText: controller.obsecureText.value,
                   inputFormatters: [LengthLimitingTextInputFormatter(100)],
-                  prefixIcon: Icon(
+                  prefixIcon: const Icon(
+                    Icons.person_outline_rounded,
+                    color: RSColor.cbtNewPrimary,
+                  ),
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(height: 12),
+
+          // 6. Confirm Password Field
+          Obx(
+                () => _premiumField(
+              child: Container(
+                height: 48,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(14),
+                  border: Border.all(color: RSColor.cbtNewPrimarySoft, width: 1.5),
+                ),
+                child: RSIText(
+                  hintText: "Confirm Password",
+                  valueText: controller.passwordcontroller.value.text,
+                  controller: controller.passwordcontroller.value,
+                  borderRadius: 14,
+                  keyboardType: TextInputType.visiblePassword,
+                  autofocus: false,
+                  obscureText: controller.obsecureText.value,
+                  inputFormatters: [LengthLimitingTextInputFormatter(100)],
+                  prefixIcon: const Icon(
                     Icons.lock_outline_rounded,
-                    color: Color(0xff10808C),
+                    color: RSColor.cbtNewPrimary,
                   ),
                   sufixIcon: InkWell(
-                    child: controller.obsecureText.value
-                        ? Icon(Icons.visibility_off, color: Color(0xff10808C))
-                        : Icon(Icons.visibility, color: Color(0xff10808C)),
+                    child: Icon(
+                      controller.obsecureText.value
+                          ? Icons.visibility_off_outlined
+                          : Icons.visibility_outlined,
+                      color: Colors.grey.shade400,
+                    ),
                     onTap: () {
-                      controller.obsecureText.value =
-                          !controller.obsecureText.value;
+                      controller.obsecureText.value = !controller.obsecureText.value;
                       controller.update();
                     },
                   ),
@@ -1569,123 +2590,108 @@ class _RegisterViewState extends GetView<RegisterController> {
               ),
             ),
           ),
+          const SizedBox(height: 20),
 
-          SizedBox(height: 8),
-
-          Row(
-            mainAxisAlignment: MainAxisAlignment.end,
-            children: [
-              InkWell(
-                onTap: () {
-                  controller.isForgetPassword.value = true;
-                },
-                child: RSText(
-                  "Forgot Password ?",
-                  style: TStyle.f14_M.styleWith(
-                    color: RSColor.error.withOpacity(0.6),
-                    fontWeight: FontWeight.w700,
-                    fontFamily: "Montserrat",
-                  ),
-                ),
-              ),
-            ],
-          ),
-
-          SizedBox(height: 14),
-
+          // 7. Sign Up Button
           InkWell(
             onTap: () {
-              controller.login(context: context);
+              controller.signUpUser();
             },
             child: MouseRegion(
               onEnter: (_) => controller.isHover.value = true,
               onExit: (_) => controller.isHover.value = false,
               child: Obx(
-                () => AnimatedContainer(
-                  duration: Duration(milliseconds: 220),
-                  height: 50,
+                    () => AnimatedContainer(
+                  duration: const Duration(milliseconds: 220),
+                  height: 48,
                   width: double.infinity,
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(16),
-                    gradient: LinearGradient(
-                      colors: controller.isHover.value
-                          ? [Color(0xff0C6E77), Color(0xff39A17A)]
-                          : [Color(0xff10808C), Color(0xff46A765)],
-                    ),
+                    color: controller.isHover.value
+                        ? RSColor.cbtTeal
+                        : const Color(0xff0B9B71),
                     boxShadow: [
                       BoxShadow(
-                        color: Color(
-                          0xff10808C,
-                        ).withOpacity(controller.isHover.value ? 0.28 : 0.20),
-                        blurRadius: controller.isHover.value ? 16 : 12,
-                        offset: Offset(0, 8),
+                        color: RSColor.cbtNewPrimary.withOpacity(0.3),
+                        blurRadius: 12,
+                        offset: const Offset(0, 6),
                       ),
                     ],
                   ),
                   child: Material(
                     color: Colors.transparent,
-                    child: InkWell(
-                      borderRadius: BorderRadius.circular(16),
-                      onTap: () => controller.login(context: context),
-                      child: Center(
-                        child: RSText(
-                          "Login",
-                          style: TStyle.f18_B.style.copyWith(
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        RSText(
+                          "Sign Up",
+                          style: TStyle.f16_B.styleWith(
                             color: Colors.white,
                             fontWeight: FontWeight.w700,
                             fontFamily: "Montserrat",
                           ),
                         ),
-                      ),
+                        const SizedBox(width: 8),
+                        const Icon(Icons.arrow_forward, color: Colors.white, size: 20),
+                      ],
                     ),
                   ),
                 ),
               ),
             ),
           ),
+          const SizedBox(height: 16),
 
-          SizedBox(height: 20),
-
-          _premiumOutlineButton(
-            text: "Login with Phone number",
-            onTap: () {
-              controller.isPhoneLogin.value = true;
-              controller.isOtpView.value = false;
-            },
-          ),
-
-          SizedBox(height: 15),
-
-          Padding(
-            padding: const EdgeInsets.only(bottom: 12),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                RSText(
-                  "Don't have an Account?  ",
-                  style: TStyle.f14_M.style.copyWith(
-                    color: Color(0xff10808C).withOpacity(0.70),
-                    fontFamily: "Montserrat",
-                  ),
+          // 8. OR Divider
+          Row(
+            children: [
+              Expanded(child: Divider(color: Colors.grey.shade300, thickness: 1)),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 10),
+                child: RSText(
+                  "OR",
+                  style: TStyle.f12_M.styleWith(color: Colors.grey.shade400),
                 ),
-                InkWell(
-                  onTap: () {
-                    controller.userNameController.clear();
-                    controller.emailController.clear();
-                    controller.phoneController.value.clear();
-                    controller.passController.value.clear();
-                    controller.passwordcontroller.value.clear();
-                    controller.isSignup.value = true;
-                  },
-                  child: RSText(
-                    "Sign Up",
-                    style: TStyle.f14_B.style.copyWith(
-                      color: Color(0xff10808C),
+              ),
+              Expanded(child: Divider(color: Colors.grey.shade300, thickness: 1)),
+            ],
+          ),
+          const SizedBox(height: 16),
+
+          // 9. Back to Login Button
+          InkWell(
+            onTap: () {
+              controller.userNameController.clear();
+              controller.emailController.clear();
+              controller.phoneController.value.clear();
+              controller.passController.value.clear();
+              controller.passwordcontroller.value.clear();
+              controller.isSignup.value = false;
+            },
+            borderRadius: BorderRadius.circular(16),
+            child: Container(
+              height: 48,
+              width: double.infinity,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(16),
+                border: Border.all(color: RSColor.cbtNewPrimarySoft, width: 1.5),
+                color: Colors.transparent,
+              ),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  const Icon(Icons.phone_android_outlined, color: RSColor.cbtTeal, size: 20),
+                  const SizedBox(width: 8),
+                  RSText(
+                    "Back to Login",
+                    style: TStyle.f14_B.styleWith(
+                      color: RSColor.cbtTeal,
+                      fontWeight: FontWeight.w700,
                       fontFamily: "Montserrat",
                     ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ],
@@ -1693,356 +2699,599 @@ class _RegisterViewState extends GetView<RegisterController> {
     );
   }
 
-  Widget _signupSection() {
-    return Column(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        Expanded(
-          child: Center(
-            child: SizedBox(
-              height: 190,
-              width: 190,
-              child: ClipRect(
-                child: Image.asset("assets/Images/logo.png", fit: BoxFit.cover),
-              ),
-            ),
-          ),
-        ),
-        RSText(
-          "Create Account",
-          style: TStyle.f24_R.styleWith(
-            color: Color(0xff10808C),
-            fontWeight: FontWeight.w800,
-            fontFamily: "Montserrat",
-          ),
-        ),
-        SizedBox(height: 18),
-
-        _premiumField(
-          child: SizedBox(
-            height: 50,
-            child: RSIText(
-              hintText: "Full Name",
-              valueText: controller.userNameController.text,
-              controller: controller.userNameController,
-              borderRadius: 14,
-              keyboardType: TextInputType.text,
-              autofocus: false,
-              inputFormatters: [LengthLimitingTextInputFormatter(100)],
-              prefixIcon: Icon(
-                Icons.person_outline_rounded,
-                color: Color(0xff10808C),
-              ),
-            ),
-          ),
-        ),
-        SizedBox(height: 12),
-
-        _premiumField(
-          child: SizedBox(
-            height: 50,
-            child: RSIText(
-              hintText: "Email",
-              valueText: controller.emailController.text,
-              controller: controller.emailController,
-              borderRadius: 14,
-              keyboardType: TextInputType.text,
-              autofocus: false,
-              inputFormatters: [LengthLimitingTextInputFormatter(100)],
-              prefixIcon: Icon(Icons.email_outlined, color: Color(0xff10808C)),
-            ),
-          ),
-        ),
-
-
-        SizedBox(height: 12),
-
-        _premiumField(
-          child: SizedBox(
-            height: 50,
-            child: RSIText(
-              hintText: "Mobile Number",
-              valueText: controller.phoneController.value.text,
-              controller: controller.phoneController.value,
-              borderRadius: 14,
-              keyboardType: TextInputType.number,
-              autofocus: false,
-              inputFormatters: [LengthLimitingTextInputFormatter(100)],
-              prefixIcon: Icon(Icons.phone, color: Color(0xff10808C)),
-            ),
-          ),
-        ),
-
-        SizedBox(height: 12),
-
-        _premiumField(
-          child: SizedBox(
-            height: 50,
-            child: RSIText(
-              hintText: "Password",
-              valueText: controller.passController.value.text,
-              controller: controller.passController.value,
-              borderRadius: 14,
-              keyboardType: TextInputType.text,
-              autofocus: false,
-              inputFormatters: [LengthLimitingTextInputFormatter(100)],
-              prefixIcon: Icon(Icons.lock, color: Color(0xff10808C)),
-            ),
-          ),
-        ),
-        SizedBox(height: 12),
-
-        _premiumField(
-          child: SizedBox(
-            height: 50,
-            child: RSIText(
-              hintText: "Confirm Password",
-              valueText: controller.passwordcontroller.value.text,
-              controller: controller.passwordcontroller.value,
-              borderRadius: 14,
-              keyboardType: TextInputType.text,
-              autofocus: false,
-              inputFormatters: [LengthLimitingTextInputFormatter(100)],
-              prefixIcon: Icon(Icons.check_box, color: Color(0xff10808C)),
-            ),
-          ),
-        ),
-        SizedBox(height: 18),
-
-        // _premiumPrimaryButton(text: "Sign Up", onTap: () {
-        //
-        //   controller.isSignup.value=false;
-        //
-        // }),
-
-        _premiumPrimaryButton(
-          text: "Sign Up",
-          onTap: () {
-            controller.signUpUser();
-          },
-        ),
-
-        SizedBox(height: 10),
-        TextButton(
-          onPressed: () {
-            controller.userNameController.clear();
-            controller.emailController.clear();
-            controller.phoneController.value.clear();
-            controller.passController.value.clear();
-            controller.passwordcontroller.value.clear();
-            controller.isSignup.value = false;
-          },
-          child: RSText(
-            "Back to Login",
-            style: TStyle.f14_M.styleWith(
-              color: RSColor.cbtTeal,
-              fontWeight: FontWeight.w700,
-              fontFamily: "Montserrat",
-            ),
-          ),
-        ),
-
-        SizedBox(height: 10),
-      ],
-    );
-  }
+  // Widget _forgetPasswordSection() {
+  //   return Column(
+  //     mainAxisAlignment: MainAxisAlignment.center,
+  //     children: [
+  //       // Container(
+  //       //   height: 60,
+  //       //   width: 60,
+  //       //   decoration: BoxDecoration(
+  //       //     borderRadius: BorderRadius.circular(20),
+  //       //     gradient: LinearGradient(
+  //       //       colors: [
+  //       //         Color(0xff10808C).withOpacity(0.10),
+  //       //         Color(0xff46A765).withOpacity(0.10),
+  //       //       ],
+  //       //     ),
+  //       //   ),
+  //       //   child: Icon(
+  //       //     Icons.lock_reset_rounded,
+  //       //     size: 34,
+  //       //     color: Color(0xff10808C),
+  //       //   ),
+  //       // ),
+  //       Center(
+  //         child: SizedBox(
+  //           height: 140,
+  //           width: 140,
+  //           child: ClipRect(
+  //             child: Image.asset("assets/Images/logo.png", fit: BoxFit.cover),
+  //           ),
+  //         ),
+  //       ),
+  //       RSText(
+  //         "Reset Password",
+  //         style: TStyle.f24_R.styleWith(
+  //           color: Color(0xff10808C),
+  //           fontWeight: FontWeight.w800,
+  //           fontFamily: "Montserrat",
+  //         ),
+  //       ),
+  //       SizedBox(height: 18),
+  //
+  //       _premiumField(
+  //         child: SizedBox(
+  //           height: 50,
+  //           child: RSIText(
+  //             hintText: "Enter Email / Phone",
+  //             valueText: controller.userNameController.text,
+  //             controller: controller.userNameController,
+  //             borderRadius: 14,
+  //             keyboardType: TextInputType.text,
+  //             autofocus: false,
+  //             inputFormatters: [LengthLimitingTextInputFormatter(100)],
+  //             prefixIcon: Icon(
+  //               Icons.person_outline_rounded,
+  //               color: Color(0xff10808C),
+  //             ),
+  //           ),
+  //         ),
+  //       ),
+  //       SizedBox(height: 18),
+  //
+  //       _premiumPrimaryButton(
+  //         text: "Send Reset Link",
+  //         onTap: () {
+  //           controller.forgotPassword(
+  //             controller.emailController.value.text.trim(),
+  //           );
+  //         },
+  //       ),
+  //       SizedBox(height: 10),
+  //
+  //       TextButton(
+  //         onPressed: () {
+  //           controller.isForgetPassword.value = false;
+  //         },
+  //         child: RSText(
+  //           "Back to Login",
+  //           style: TStyle.f14_M.styleWith(
+  //             color: RSColor.cbtTeal,
+  //             fontWeight: FontWeight.w700,
+  //             fontFamily: "Montserrat",
+  //           ),
+  //         ),
+  //       ),
+  //     ],
+  //   );
+  // }
 
   Widget _forgetPasswordSection() {
-    return Column(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        // Container(
-        //   height: 60,
-        //   width: 60,
-        //   decoration: BoxDecoration(
-        //     borderRadius: BorderRadius.circular(20),
-        //     gradient: LinearGradient(
-        //       colors: [
-        //         Color(0xff10808C).withOpacity(0.10),
-        //         Color(0xff46A765).withOpacity(0.10),
-        //       ],
-        //     ),
-        //   ),
-        //   child: Icon(
-        //     Icons.lock_reset_rounded,
-        //     size: 34,
-        //     color: Color(0xff10808C),
-        //   ),
-        // ),
-        Center(
-          child: SizedBox(
-            height: 140,
-            width: 140,
-            child: ClipRect(
-              child: Image.asset("assets/Images/logo.png", fit: BoxFit.cover),
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 0),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          const SizedBox(height: 10),
+
+          // 1. Heading & Subheading
+          Center(
+            child: Column(
+              children: [
+                RSText(
+                  "Reset Password",
+                  style: TStyle.f24_R.styleWith(
+                    color: RSColor.cbtTeal, // Dark Mint/Teal color
+                    fontWeight: FontWeight.w800,
+                    fontFamily: "Montserrat",
+                  ),
+                ),
+                const SizedBox(height: 6),
+                RSText(
+                  "Login to continue your preparation",
+                  style: TStyle.f14_M.styleWith(
+                    color: Colors.grey.shade500,
+                    fontFamily: "Montserrat",
+                  ),
+                ),
+              ],
             ),
           ),
-        ),
-        RSText(
-          "Reset Password",
-          style: TStyle.f24_R.styleWith(
-            color: Color(0xff10808C),
-            fontWeight: FontWeight.w800,
-            fontFamily: "Montserrat",
-          ),
-        ),
-        SizedBox(height: 18),
+          const SizedBox(height: 30),
 
-        _premiumField(
-          child: SizedBox(
-            height: 50,
-            child: RSIText(
-              hintText: "Enter Email / Phone",
-              valueText: controller.userNameController.text,
-              controller: controller.userNameController,
-              borderRadius: 14,
-              keyboardType: TextInputType.text,
-              autofocus: false,
-              inputFormatters: [LengthLimitingTextInputFormatter(100)],
-              prefixIcon: Icon(
-                Icons.person_outline_rounded,
-                color: Color(0xff10808C),
+          // 2. Email / Phone Field
+          _premiumField(
+            child: Container(
+              height: 48,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(14),
+                border: Border.all(color: RSColor.cbtNewPrimarySoft, width: 1.5),
+              ),
+              child: RSIText(
+                hintText: "Enter Email / Phone",
+                valueText: controller.userNameController.text,
+                controller: controller.userNameController,
+                borderRadius: 14,
+                keyboardType: TextInputType.text,
+                autofocus: false,
+                inputFormatters: [LengthLimitingTextInputFormatter(100)],
+                prefixIcon: const Icon(
+                  Icons.person_outline_rounded,
+                  color: RSColor.cbtNewPrimary,
+                ),
               ),
             ),
           ),
-        ),
-        SizedBox(height: 18),
+          const SizedBox(height: 24),
 
-        _premiumPrimaryButton(
-          text: "Send Reset Link",
-          onTap: () {
-            controller.forgotPassword(
-              controller.emailController.value.text.trim(),
-            );
-          },
-        ),
-        SizedBox(height: 10),
-
-        TextButton(
-          onPressed: () {
-            controller.isForgetPassword.value = false;
-          },
-          child: RSText(
-            "Back to Login",
-            style: TStyle.f14_M.styleWith(
-              color: RSColor.cbtTeal,
-              fontWeight: FontWeight.w700,
-              fontFamily: "Montserrat",
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget _phoneLoginSection() {
-    return Column(
-      mainAxisAlignment: MainAxisAlignment.center,
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Center(
-          child: SizedBox(
-            height: 140,
-            width: 140,
-            child: ClipRect(
-              child: Image.asset("assets/Images/logo.png", fit: BoxFit.cover),
-            ),
-          ),
-        ),
-        Center(
-          child: RSText(
-            "Aspirant Login",
-            style: TStyle.f22_R.styleWith(
-              color: Color(0xff10808C),
-              fontWeight: FontWeight.w700,
-              fontFamily: "Montserrat",
-            ),
-          ),
-        ),
-        SizedBox(height: 20),
-
-        RSText(
-          "Phone Number",
-          style: TStyle.f14_M.styleWith(
-            color: Color(0xff10808C),
-            fontWeight: FontWeight.w700,
-            fontFamily: "Montserrat",
-          ),
-        ),
-        SizedBox(height: 8),
-
-        Obx(
-          () => _premiumField(
-            child: SizedBox(
-              height: 50,
-              child: RSIText(
-                hintText: "",
-                valueText: controller.phoneController.value.text,
-                controller: controller.phoneController.value,
-                borderRadius: 14,
-                keyboardType: TextInputType.number,
-                autofocus: false,
-                obscureText: false,
-                inputFormatters: [
-                  LengthLimitingTextInputFormatter(10),
-                  FilteringTextInputFormatter.digitsOnly,
-                ],
-                prefixIcon: Center(
-                  child: Text(
-                    "+91",
-                    style: TextStyle(
-                      color: Color(0xff10808C),
-                      fontWeight: FontWeight.w700,
-                      fontFamily: "Montserrat",
+          // 3. Send Reset OTP Button (Consistent with other screens)
+          InkWell(
+            onTap: () {
+              // Logic wahi rakha hai jo aapne diya tha.
+              // (Note: Agar original code me emailController tha, toh make sure wahi field send ho rahi ho,
+              // yahan maine field userNameController pe bind ki hai as per your previous code)
+              controller.forgotPassword(
+                controller.userNameController.text.trim(),
+              );
+            },
+            child: MouseRegion(
+              onEnter: (_) => controller.isHover.value = true,
+              onExit: (_) => controller.isHover.value = false,
+              child: Obx(
+                    () => AnimatedContainer(
+                  duration: const Duration(milliseconds: 220),
+                  height: 48,
+                  width: double.infinity,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(16),
+                    color: controller.isHover.value
+                        ? RSColor.cbtTeal
+                        : const Color(0xff0B9B71), // Mockup green color
+                    boxShadow: [
+                      BoxShadow(
+                        color: RSColor.cbtNewPrimary.withOpacity(0.3),
+                        blurRadius: 12,
+                        offset: const Offset(0, 6),
+                      ),
+                    ],
+                  ),
+                  child: Material(
+                    color: Colors.transparent,
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        RSText(
+                          "Send Reset OTP",
+                          style: TStyle.f16_B.styleWith(
+                            color: Colors.white,
+                            fontWeight: FontWeight.w700,
+                            fontFamily: "Montserrat",
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        const Icon(Icons.arrow_forward, color: Colors.white, size: 20),
+                      ],
                     ),
                   ),
                 ),
               ),
             ),
           ),
-        ),
+          const SizedBox(height: 24),
 
-        SizedBox(height: 14),
+          // 4. OR Divider
+          Row(
+            children: [
+              Expanded(child: Divider(color: Colors.grey.shade300, thickness: 1)),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 10),
+                child: RSText(
+                  "OR",
+                  style: TStyle.f12_M.styleWith(color: Colors.grey.shade400),
+                ),
+              ),
+              Expanded(child: Divider(color: Colors.grey.shade300, thickness: 1)),
+            ],
+          ),
+          const SizedBox(height: 24),
 
-        Row(
-          mainAxisAlignment: MainAxisAlignment.end,
-          children: [
-            InkWell(
+          // 5. Back to Login Button (Outlined Design)
+          InkWell(
+            onTap: () {
+              controller.isForgetPassword.value = false;
+            },
+            borderRadius: BorderRadius.circular(16),
+            child: Container(
+              height: 48,
+              width: double.infinity,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(16),
+                border: Border.all(color: RSColor.cbtNewPrimarySoft, width: 1.5),
+                color: Colors.transparent,
+              ),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  const Icon(Icons.phone_android_outlined, color: RSColor.cbtTeal, size: 20),
+                  const SizedBox(width: 8),
+                  RSText(
+                    "Back to Login",
+                    style: TStyle.f14_B.styleWith(
+                      color: RSColor.cbtTeal,
+                      fontWeight: FontWeight.w700,
+                      fontFamily: "Montserrat",
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  // Widget _phoneLoginSection() {
+  //   return Column(
+  //     mainAxisAlignment: MainAxisAlignment.center,
+  //     crossAxisAlignment: CrossAxisAlignment.start,
+  //     children: [
+  //       Center(
+  //         child: SizedBox(
+  //           height: 140,
+  //           width: 140,
+  //           child: ClipRect(
+  //             child: Image.asset("assets/Images/logo.png", fit: BoxFit.cover),
+  //           ),
+  //         ),
+  //       ),
+  //       Center(
+  //         child: RSText(
+  //           "Aspirant Login",
+  //           style: TStyle.f22_R.styleWith(
+  //             color: Color(0xff10808C),
+  //             fontWeight: FontWeight.w700,
+  //             fontFamily: "Montserrat",
+  //           ),
+  //         ),
+  //       ),
+  //       SizedBox(height: 20),
+  //
+  //       RSText(
+  //         "Phone Number",
+  //         style: TStyle.f14_M.styleWith(
+  //           color: Color(0xff10808C),
+  //           fontWeight: FontWeight.w700,
+  //           fontFamily: "Montserrat",
+  //         ),
+  //       ),
+  //       SizedBox(height: 8),
+  //
+  //       Obx(
+  //         () => _premiumField(
+  //           child: SizedBox(
+  //             height: 50,
+  //             child: RSIText(
+  //               hintText: "",
+  //               valueText: controller.phoneController.value.text,
+  //               controller: controller.phoneController.value,
+  //               borderRadius: 14,
+  //               keyboardType: TextInputType.number,
+  //               autofocus: false,
+  //               obscureText: false,
+  //               inputFormatters: [
+  //                 LengthLimitingTextInputFormatter(10),
+  //                 FilteringTextInputFormatter.digitsOnly,
+  //               ],
+  //               prefixIcon: Center(
+  //                 child: Text(
+  //                   "+91",
+  //                   style: TextStyle(
+  //                     color: Color(0xff10808C),
+  //                     fontWeight: FontWeight.w700,
+  //                     fontFamily: "Montserrat",
+  //                   ),
+  //                 ),
+  //               ),
+  //             ),
+  //           ),
+  //         ),
+  //       ),
+  //
+  //       SizedBox(height: 14),
+  //
+  //       Row(
+  //         mainAxisAlignment: MainAxisAlignment.end,
+  //         children: [
+  //           InkWell(
+  //             onTap: () {
+  //               Get.toNamed(Routes.OTP);
+  //             },
+  //             child: RSText(
+  //               "Trouble getting otp ?",
+  //               style: TStyle.f14_M.styleWith(
+  //                 color: RSColor.error.withOpacity(0.6),
+  //                 fontWeight: FontWeight.w700,
+  //                 fontFamily: "Montserrat",
+  //               ),
+  //             ),
+  //           ),
+  //         ],
+  //       ),
+  //
+  //       SizedBox(height: 18),
+  //
+  //       _premiumPrimaryButton(
+  //         text: "Send OTP",
+  //         onTap: () {
+  //           controller.loginUserTA();
+  //         },
+  //       ),
+  //
+  //       SizedBox(height: 14),
+  //
+  //       _premiumOutlineButton(
+  //         text: "Login with Id and Password",
+  //         onTap: () {
+  //           controller.isPhoneLogin.value = false;
+  //           controller.isOtpView.value = false;
+  //         },
+  //       ),
+  //       SizedBox(height: 50),
+  //     ],
+  //   );
+  // }
+
+  Widget _phoneLoginSection() {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 0),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          const SizedBox(height: 10),
+          Center(
+            child: Column(
+              children: [
+                RSText(
+                  "Aspirant Login",
+                  style: TStyle.f24_R.styleWith(
+                    color: RSColor.cbtTeal, // Dark Mint/Teal color
+                    fontWeight: FontWeight.w800,
+                    fontFamily: "Montserrat",
+                  ),
+                ),
+                const SizedBox(height: 6),
+                RSText(
+                  "Login to continue your preparation",
+                  style: TStyle.f14_M.styleWith(
+                    color: Colors.grey.shade500,
+                    fontFamily: "Montserrat",
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 24),
+
+          // 2. Phone Number Label
+          RSText(
+            "Phone Number",
+            style: TStyle.f14_B.styleWith(
+              color: RSColor.cbtTeal,
+              fontWeight: FontWeight.w700,
+              fontFamily: "Montserrat",
+            ),
+          ),
+          const SizedBox(height: 8),
+
+          // 3. Phone Number Field (Mockup design)
+          Obx(
+                () => _premiumField(
+              child: Container(
+                height: 48,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(14),
+                  border: Border.all(color: RSColor.cbtNewPrimarySoft, width: 1.5),
+                ),
+                child: RSIText(
+                  hintText: "Enter your Phone Number", // Mockup had 'User ID' by mistake, making it logical here
+                  valueText: controller.phoneController.value.text,
+                  controller: controller.phoneController.value,
+                  borderRadius: 14,
+                  keyboardType: TextInputType.number,
+                  autofocus: false,
+                  obscureText: false,
+                  inputFormatters: [
+                    LengthLimitingTextInputFormatter(10),
+                    FilteringTextInputFormatter.digitsOnly,
+                  ],
+                  prefixIcon: const Icon(
+                    Icons.person_outline_rounded, // Mockup jaisa icon
+                    color: RSColor.cbtNewPrimary,
+                  ),
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(height: 10),
+
+          // 4. Trouble Getting OTP
+          Align(
+            alignment: Alignment.centerRight,
+            child: InkWell(
               onTap: () {
-                Get.toNamed(Routes.OTP);
+                Get.toNamed(Routes.OTP); // Yahan check kar lena agar route name same hai
               },
               child: RSText(
-                "Trouble getting otp ?",
-                style: TStyle.f14_M.styleWith(
-                  color: RSColor.error.withOpacity(0.6),
+                "Trouble Getting OTP",
+                style: TStyle.f14_B.styleWith(
+                  color: RSColor.cbtTeal, // Red ki jagah Teal kar diya hai mockup ke hisaab se
                   fontWeight: FontWeight.w700,
                   fontFamily: "Montserrat",
                 ),
               ),
             ),
-          ],
-        ),
+          ),
+          const SizedBox(height: 24),
 
-        SizedBox(height: 18),
+          // 5. Send OTP Button
+          InkWell(
+            onTap: () {
+              controller.loginUserTA();
+            },
+            child: MouseRegion(
+              onEnter: (_) => controller.isHover.value = true,
+              onExit: (_) => controller.isHover.value = false,
+              child: Obx(
+                    () => AnimatedContainer(
+                  duration: const Duration(milliseconds: 220),
+                  height: 48,
+                  width: double.infinity,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(16),
+                    color: controller.isHover.value
+                        ? RSColor.cbtTeal
+                        : const Color(0xff0B9B71), // Mockup green color
+                    boxShadow: [
+                      BoxShadow(
+                        color: RSColor.cbtNewPrimary.withOpacity(0.3),
+                        blurRadius: 12,
+                        offset: const Offset(0, 6),
+                      ),
+                    ],
+                  ),
+                  child: Material(
+                    color: Colors.transparent,
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        RSText(
+                          "Send OTP",
+                          style: TStyle.f16_B.styleWith(
+                            color: Colors.white,
+                            fontWeight: FontWeight.w700,
+                            fontFamily: "Montserrat",
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        const Icon(Icons.arrow_forward, color: Colors.white, size: 20),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(height: 24),
 
-        _premiumPrimaryButton(
-          text: "Send OTP",
-          onTap: () {
-            controller.loginUserTA();
-          },
-        ),
+          // 6. OR Divider
+          Row(
+            children: [
+              Expanded(child: Divider(color: Colors.grey.shade300, thickness: 1)),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 10),
+                child: RSText(
+                  "OR",
+                  style: TStyle.f12_M.styleWith(color: Colors.grey.shade400),
+                ),
+              ),
+              Expanded(child: Divider(color: Colors.grey.shade300, thickness: 1)),
+            ],
+          ),
+          const SizedBox(height: 24),
 
-        SizedBox(height: 14),
+          // 7. Login with Id and Password Button
+          InkWell(
+            onTap: () {
+              controller.isPhoneLogin.value = false;
+              controller.isOtpView.value = false;
+            },
+            borderRadius: BorderRadius.circular(16),
+            child: Container(
+              height: 48,
+              width: double.infinity,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(16),
+                border: Border.all(color: RSColor.cbtNewPrimarySoft, width: 1.5),
+                color: Colors.transparent,
+              ),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  const Icon(Icons.phone_android_outlined, color: RSColor.cbtTeal, size: 20),
+                  const SizedBox(width: 8),
+                  RSText(
+                    "Login with Id and Password",
+                    style: TStyle.f14_B.styleWith(
+                      color: RSColor.cbtTeal,
+                      fontWeight: FontWeight.w700,
+                      fontFamily: "Montserrat",
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 24),
 
-        _premiumOutlineButton(
-          text: "Login with Id and Password",
-          onTap: () {
-            controller.isPhoneLogin.value = false;
-            controller.isOtpView.value = false;
-          },
-        ),
-        SizedBox(height: 50),
-      ],
+          // 8. Sign Up Link (Added from mockup)
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              RSText(
+                "Don't have an account?  ",
+                style: TStyle.f14_M.styleWith(
+                  color: Colors.grey.shade500,
+                  fontFamily: "Montserrat",
+                ),
+              ),
+              InkWell(
+                onTap: () {
+                  controller.userNameController.clear();
+                  controller.emailController.clear();
+                  controller.phoneController.value.clear();
+                  controller.passController.value.clear();
+                  controller.passwordcontroller.value.clear();
+                  controller.isSignup.value = true;
+                  controller.isPhoneLogin.value = false;
+                },
+                child: RSText(
+                  "Sign Up",
+                  style: TStyle.f14_B.styleWith(
+                    color: RSColor.cbtTeal,
+                    fontWeight: FontWeight.w700,
+                    fontFamily: "Montserrat",
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 10),
+        ],
+      ),
     );
   }
 

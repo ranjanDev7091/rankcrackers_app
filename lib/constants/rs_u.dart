@@ -71,6 +71,10 @@ abstract class RSUrls {
 
   static String get verifyOtp => cbtBaseUrl("master-api/login-with-otp");
 
+  static String get getProfile => cbtBaseUrl("master-api/user-profile");
+
+  static String get editProfile => cbtBaseUrl("master-api/edit-profile");
+
   //static String get verifyOtp => cbtBaseUrl("login-with-otp");
   // static String get sendOtp => cbtBaseUrl("master-api/send-otp-to-email");
 
@@ -88,8 +92,8 @@ abstract class RSUrls {
       cbtBaseUrl("master-api/check-employee-document");
 
   static String outlate_tagging = cbtBaseUrl("master-api/check-outlet-tagging");
-  static String userProfile = cbtBaseUrl("master-api/user-profile");
-  static String editProfile = cbtBaseUrl("master-api/edit-profile");
+  // static String userProfile = cbtBaseUrl("master-api/user-profile");
+  // static String editProfile = cbtBaseUrl("master-api/edit-profile");
   static String userCreate = cbtBaseUrl("rank-crackers-api/mobile-user-create");
   static String mockTestCategory = cbtBaseUrl(
     "rank-crackers-api/mobile-category-list",
@@ -108,4 +112,6 @@ abstract class RSUrls {
   static String testAnalysis = cbtBaseUrl(
     "rank-crackers-api/mobile-test-analysis",
   );
+  static String get shortVideoTypeList => cbtBaseUrl("master-api/short-video-type-list");
+  static String get shortVideoList => cbtBaseUrl("master-api/short-video-list");
 }

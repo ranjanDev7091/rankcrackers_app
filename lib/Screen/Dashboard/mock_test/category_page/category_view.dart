@@ -32,7 +32,7 @@ class _CategoryViewState extends State<CategoryView> {
 
   final List<Map<String, String>> testBannerItems = [
     {
-      "image": "assets/Images/Advertisement1.jpg",
+      "image": "assets/Images/Advertisement1.png",
       "title": "SSC Test Series",
       "subtitle": "Practice chapter-wise and full length mock tests",
     },
@@ -91,7 +91,7 @@ class _CategoryViewState extends State<CategoryView> {
     final bool isWeb = width >= 900;
     return Scaffold(
       backgroundColor: const Color(0xffF6F8F8),
-      appBar:appBar(Appbarcontroller),
+      appBar: appBar(Appbarcontroller),
       body: SingleChildScrollView(
         child: Column(
           children: [
@@ -103,8 +103,8 @@ class _CategoryViewState extends State<CategoryView> {
                 itemBuilder: (context, index, realIndex) {
                   return _adsBanner(
                     image: testBannerItems[index]["image"]!,
-                    title: testBannerItems[index]["title"]!,
-                    subtitle: testBannerItems[index]["subtitle"]!,
+                    //title: testBannerItems[index]["title"]!,
+                    // subtitle: testBannerItems[index]["subtitle"]!,
                   );
                 },
                 options: CarouselOptions(
@@ -259,21 +259,19 @@ class _CategoryViewState extends State<CategoryView> {
         preferredSize: Size(Get.width, 50),
         child: Obx(() =>
         Appbarcontroller.isAppbar.value ? SizedBox() : AppBar(
-          backgroundColor: RSColor.cbtTeal,
+          backgroundColor: RSColor.cbtNewPrimary.withOpacity(0.4),
           elevation: 0,
           scrolledUnderElevation: 0,
           leading: InkWell(
             onTap: () => Get.back(),
-            child: const Icon(
-              Icons.arrow_back_ios_new_rounded,
-              color: Colors.white,
+              child: const Icon(
+                  Icons.arrow_back_ios_new_outlined, color: Colors.black, size: 20),
             ),
-          ),
           centerTitle: true,
           title: RSText(
             "Mock Test",
             style: TStyle.f16_B.styleWith(
-              color: Colors.white,
+              color: Colors.black,
               fontWeight: FontWeight.w700,
             ),
           ),
@@ -467,7 +465,7 @@ class _CategoryViewState extends State<CategoryView> {
         margin: const EdgeInsets.only(bottom: 12),
         padding: const EdgeInsets.all(14),
         decoration: BoxDecoration(
-          color: RSColor.white.withOpacity(0.7),
+          color: RSColor.cbtNewPrimarySoft.withOpacity(0.2),
           borderRadius: BorderRadius.circular(18),
           border: Border.all(color: RSColor.cbtTeal.withOpacity(0.08)),
           boxShadow: [
@@ -536,56 +534,73 @@ class _CategoryViewState extends State<CategoryView> {
     );
   }
 
-  Widget _adsBanner({required String image, String? title, String? subtitle}) {
+  Widget _adsBanner({
+    required String image,
+    String? title,
+    String? subtitle,
+  }) {
     return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
+      width: double.infinity,
+      margin: const EdgeInsets.symmetric(horizontal: 4, vertical: 6),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(18),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.15),
-            blurRadius: 12,
-            offset: const Offset(0, 6),
+            color: Colors.black.withOpacity(0.12),
+            blurRadius: 8,
+            offset: const Offset(0, 4),
           ),
         ],
       ),
       child: ClipRRect(
         borderRadius: BorderRadius.circular(18),
         child: Stack(
+          fit: StackFit.expand,
           children: [
-            Positioned.fill(child: Image.asset(image, fit: BoxFit.cover)),
-            Positioned.fill(
-              child: Container(
+// 1. Base Image
+            Image.asset(
+              image,
+              fit: BoxFit.fill,
+            ),
+
+            if (title != null || subtitle != null)
+              Container(
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
-                    colors: [Colors.black.withOpacity(0.4), Colors.transparent],
+                    colors: [
+                      Colors.black.withOpacity(0.65),
+                      Colors.transparent
+                    ],
                     begin: Alignment.bottomLeft,
                     end: Alignment.topRight,
                   ),
                 ),
               ),
-            ),
-            if (title != null)
+
+            if (title != null || subtitle != null)
               Positioned(
                 left: 16,
                 bottom: 16,
                 right: 16,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
                   children: [
-                    RSText(
-                      title,
-                      style: TStyle.f18_B.styleWith(
-                        color: Colors.white,
-                        fontWeight: FontWeight.w700,
+                    if (title != null)
+                      RSText(
+                        title,
+                        style: TStyle.f18_B.styleWith(
+                          color: Colors.white,
+                          fontWeight: FontWeight.w800,
+                        ),
                       ),
-                    ),
                     if (subtitle != null) ...[
                       const SizedBox(height: 4),
                       RSText(
                         subtitle,
                         style: TStyle.f12_M.styleWith(
-                          color: Colors.white.withOpacity(0.9),
+                          color: Colors.white.withOpacity(0.95),
+
                         ),
                       ),
                     ],
@@ -597,7 +612,69 @@ class _CategoryViewState extends State<CategoryView> {
       ),
     );
   }
-}
+
+//   Widget _adsBanner({required String image, String? title, String? subtitle}) {
+//     return Container(
+//       margin: const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
+//       decoration: BoxDecoration(
+//         borderRadius: BorderRadius.circular(18),
+//         boxShadow: [
+//           BoxShadow(
+//             color: Colors.black.withOpacity(0.15),
+//             blurRadius: 12,
+//             offset: const Offset(0, 6),
+//           ),
+//         ],
+//       ),
+//       child: ClipRRect(
+//         borderRadius: BorderRadius.circular(18),
+//         child: Stack(
+//           children: [
+//             Positioned.fill(child: Image.asset(image, fit: BoxFit.cover)),
+//             Positioned.fill(
+//               child: Container(
+//                 decoration: BoxDecoration(
+//                   gradient: LinearGradient(
+//                     colors: [Colors.black.withOpacity(0.4), Colors.transparent],
+//                     begin: Alignment.bottomLeft,
+//                     end: Alignment.topRight,
+//                   ),
+//                 ),
+//               ),
+//             ),
+//             if (title != null)
+//               Positioned(
+//                 left: 16,
+//                 bottom: 16,
+//                 right: 16,
+//                 child: Column(
+//                   crossAxisAlignment: CrossAxisAlignment.start,
+//                   children: [
+//                     RSText(
+//                       title,
+//                       style: TStyle.f18_B.styleWith(
+//                         color: Colors.white,
+//                         fontWeight: FontWeight.w700,
+//                       ),
+//                     ),
+//                     if (subtitle != null) ...[
+//                       const SizedBox(height: 4),
+//                       RSText(
+//                         subtitle,
+//                         style: TStyle.f12_M.styleWith(
+//                           color: Colors.white.withOpacity(0.9),
+//                         ),
+//                       ),
+//                     ],
+//                   ],
+//                 ),
+//               ),
+//           ],
+//         ),
+//       ),
+//     );
+//   }
+// }
 
 // class SelectedExamView extends StatelessWidget {
 //   final String parentExam;
@@ -1017,4 +1094,5 @@ class _CategoryViewState extends State<CategoryView> {
 //       ),
 //     );
 //   }
-// }
+
+}

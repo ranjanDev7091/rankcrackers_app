@@ -92,7 +92,7 @@ class SubCategoryView {
                   if (controller.mockTestSubCategory.isEmpty) {
                     return const SizedBox(
                       height: 150,
-                      child: Center(child: Text("No Data Foundss")),
+                      child: Center(child: Text("No Data Found")),
                     );
                   }
 
@@ -138,12 +138,12 @@ class SubCategoryView {
                           ),
 
                           decoration: BoxDecoration(
-                            color: const Color(0xffF8FAFB),
+                            color: RSColor.cbtNewPrimary.withOpacity(0.1),
 
                             borderRadius: BorderRadius.circular(16),
 
                             border: Border.all(
-                              color: RSColor.cbtTeal.withOpacity(0.08),
+                              color: RSColor.cbtTeal.withOpacity(0.07),
                             ),
                           ),
 

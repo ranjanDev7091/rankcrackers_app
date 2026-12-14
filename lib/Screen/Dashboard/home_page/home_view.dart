@@ -1,17 +1,8 @@
 import 'dart:async';
-import 'dart:convert';
 import 'dart:math';
 import 'package:carousel_slider/carousel_slider.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:image_picker/image_picker.dart';
-import 'package:rank_crackers/Screen/Dashboard/home_page/Controller.dart';
-import 'package:rank_crackers/Screen/Dashboard/pyq_test/pyq_mock_view.dart';
-import 'package:rank_crackers/Screen/Dashboard/unlock_class/unlock_class_view.dart';
-import 'package:rank_crackers/Screen/Dashboard/upcoming_exam/upcoming_exam_view.dart';
-import 'package:rank_crackers/Screen/Dashboard/upcoming_vacancy/upcoming_vacancy_view.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 import 'package:shimmer/shimmer.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 import '../../../app_route/app_pages.dart';
@@ -19,11 +10,20 @@ import '../../../constants/rs_c.dart';
 import '../../../db/cache/preference_handler.dart';
 import '../../../widget/rs_t_i_b.dart';
 import '../../../widget/styles/rs_style.dart';
-import '../../Profile/Profile_view.dart';
+import '../../Profile/profile_controller.dart';
 import '../../notification/notification_controller.dart';
 import '../../notification/notification_view.dart';
 import '../common_page/analysis/analysis_view.dart';
 import '../mock_test/category_page/category_view.dart';
+import '../olympiad/olympiad_home_page/olympiad_home_view.dart';
+import '../short_video/short_video_view.dart';
+import '../unlock_class/unlock_class_view.dart';
+import '../upcoming_exam/upcoming_exam_view.dart';
+import '../upcoming_vacancy/upcoming_vacancy_view.dart';
+import 'Controller.dart';
+import 'dart:convert';
+import 'dart:typed_data';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class dashboard_view extends StatelessWidget {
   const dashboard_view({super.key});
@@ -32,8 +32,8 @@ class dashboard_view extends StatelessWidget {
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, constraints) {
-          return const DashboardMobileView();
-        }
+        return const DashboardMobileView();
+      },
     );
   }
 }
@@ -47,39 +47,18 @@ class DashboardMobileView extends StatefulWidget {
 
 class _DashboardMobileViewState extends State<DashboardMobileView> {
   final Dashboard_Controller controller = Get.find<Dashboard_Controller>();
+
+  final ProfileController profileController = Get.put(ProfileController());
+
   final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
 
-  // final ValueNotifier<File?> profileImageNotifier = ValueNotifier<File?>(null);
-  final ValueNotifier<Uint8List?> profileImageNotifier =
-      ValueNotifier<Uint8List?>(null);
-  final ImagePicker _picker = ImagePicker();
   int _currentBannerIndex = 0;
 
-  final TextEditingController nameController = TextEditingController(
-    text: "ABCD",
-  );
-  final TextEditingController emailController = TextEditingController(
-    text: "abcd123@gmail.com",
-  );
-  final TextEditingController phoneController = TextEditingController(
-    text: "+91 6200003432",
-  );
-
-  String selectedEducation = "Post Graduation";
-
-  final List<String> educationList = const [
-    "10th",
-    "12th",
-    "Diploma",
-    "Graduation",
-    "Post Graduation",
-    "PHD",
-    "Other",
-  ];
+  bool _showAllQuickAccess = false;
 
   final List<Map<String, String>> bannerItems = const [
     {
-      "image": "assets/Images/Advertisement1.jpg",
+      "image": "assets/Images/Advertisement1.png",
       "title": "Start Mock Test",
       "subtitle": "Boost your preparation",
     },
@@ -111,9 +90,102 @@ class _DashboardMobileViewState extends State<DashboardMobileView> {
     {"image": "assets/Icons/pre_mock.png", "title": "Previous Years Questions"},
     {"image": "assets/Icons/exams.png", "title": "Upcoming Exams"},
     {"image": "assets/Icons/job.png", "title": "Upcoming Vacancy"},
+    {"image": "assets/Icons/mock.png", "title": "Olympiad"},
+    // {"image": "assets/Icons/short_video_icon.png", "title": "Shorts Video"},
   ];
 
   @override
+  // Widget build(BuildContext context) {
+  //   return WillPopScope(
+  //     onWillPop: () async {
+  //       if (controller.currentIndex.value != 0) {
+  //         controller.currentIndex.value = 0;
+  //         return false;
+  //       }
+  //       return true;
+  //     },
+  //     child: Scaffold(
+  //       key: scaffoldKey,
+  //       drawer: _buildPremiumDrawer(),
+  //       backgroundColor: RSColor.white.withOpacity(.95),
+  //       appBar: PreferredSize(
+  //         preferredSize: const Size.fromHeight(60),
+  //         child: AppBar(
+  //           backgroundColor: RSColor.cbtTeal.withOpacity(0.1),
+  //           elevation: 0,
+  //           scrolledUnderElevation: 0,
+  //           centerTitle: true,
+  //           title: Padding(
+  //             padding: const EdgeInsets.only(bottom: 8),
+  //             child: Image.asset("assets/Images/logo2.png", height: 45),
+  //           ),
+  //           leading: Padding(
+  //             padding: const EdgeInsets.only(left: 10, top: 6, bottom: 6),
+  //             child: _circleIconButton(
+  //               icon: Icons.menu,
+  //               onTap: () => scaffoldKey.currentState?.openDrawer(),
+  //             ),
+  //           ),
+  //           actions: [
+  //             Padding(
+  //               padding: const EdgeInsets.only(right: 10, top: 6, bottom: 6),
+  //               child: _buildNotificationButton(),
+  //             ),
+  //           ],
+  //         ),
+  //       ),
+  //
+  //       body: Obx(() {
+  //         if (controller.isLoading.value) {
+  //           return _buildDashboardShimmer();
+  //         }
+  //
+  //         switch (controller.currentIndex.value) {
+  //           case 0:
+  //             return _buildHomeBody();
+  //           case 1:
+  //             return const CategoryView();
+  //           case 2:
+  //             return const PerformanceAnalysisView();
+  //           case 3:
+  //             return const TestSeriesView();
+  //           default:
+  //             return _buildHomeBody();
+  //         }
+  //       }),
+  //
+  //       bottomNavigationBar: Obx(
+  //             () => BottomNavigationBar(
+  //           currentIndex: controller.currentIndex.value,
+  //           backgroundColor: RSColor.white,
+  //           selectedItemColor: RSColor.cbtTeal,
+  //           unselectedItemColor: RSColor.cbtGrey,
+  //           elevation: 2,
+  //           type: BottomNavigationBarType.fixed,
+  //           onTap: (index) {
+  //             controller.currentIndex.value = index;
+  //             controller.isAppbar.value = true;
+  //           },
+  //           items: const [
+  //             BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
+  //             BottomNavigationBarItem(
+  //               icon: Icon(Icons.library_books_outlined),
+  //               label: 'Test',
+  //             ),
+  //             BottomNavigationBarItem(
+  //               icon: Icon(Icons.analytics_rounded),
+  //               label: 'Analysis',
+  //             ),
+  //             BottomNavigationBarItem(
+  //               icon: Icon(Icons.lock_open),
+  //               label: 'Unlock',
+  //             ),
+  //           ],
+  //         ),
+  //       ),
+  //     ),
+  //   );
+  // }
   Widget build(BuildContext context) {
     return WillPopScope(
       onWillPop: () async {
@@ -121,28 +193,31 @@ class _DashboardMobileViewState extends State<DashboardMobileView> {
           controller.currentIndex.value = 0;
           return false;
         }
-
         return true;
       },
       child: Scaffold(
         key: scaffoldKey,
         drawer: _buildPremiumDrawer(),
-        backgroundColor: RSColor.white.withOpacity(.95),
+        //backgroundColor: const Color(0xFFF2F1F1),
+        backgroundColor: const Color(0xFFFFFFFF),
+        // appBar: PreferredSize(
+        //   preferredSize: const Size.fromHeight(60),
+        //   child: AppBar(
+
         appBar: PreferredSize(
           preferredSize: const Size.fromHeight(60),
-          child: AppBar(
-            backgroundColor: RSColor.cbtTeal.withOpacity(0.1),
+          child: Obx(() => controller.isAppbar.value
+              ? AppBar(
+            backgroundColor: const Color(0xFFFFFFFF),
             elevation: 0,
             scrolledUnderElevation: 0,
             centerTitle: true,
-            title: Padding(
-              padding: const EdgeInsets.only(bottom: 8),
-              child: Image.asset("assets/Images/logo2.png", height: 45),
-            ),
+            title: const SizedBox.shrink(),
             leading: Padding(
               padding: const EdgeInsets.only(left: 10, top: 6, bottom: 6),
               child: _circleIconButton(
-                icon: Icons.menu,
+                icon: Icons.menu_rounded,
+
                 onTap: () => scaffoldKey.currentState?.openDrawer(),
               ),
             ),
@@ -152,7 +227,7 @@ class _DashboardMobileViewState extends State<DashboardMobileView> {
                 child: _buildNotificationButton(),
               ),
             ],
-          ),
+          ) : const SizedBox.shrink()),
         ),
 
         body: Obx(() {
@@ -166,9 +241,13 @@ class _DashboardMobileViewState extends State<DashboardMobileView> {
             case 1:
               return const CategoryView();
             case 2:
-              return const PerformanceAnalysisView();
+              return const ShortVideoScreen();
             case 3:
               return const TestSeriesView();
+            case 4:
+              return const OlympiadView();
+              case 5:
+                return const PerformanceAnalysisView();
             default:
               return _buildHomeBody();
           }
@@ -176,29 +255,45 @@ class _DashboardMobileViewState extends State<DashboardMobileView> {
 
         bottomNavigationBar: Obx(
           () => BottomNavigationBar(
-            currentIndex: controller.currentIndex.value,
-            backgroundColor: RSColor.white,
-            selectedItemColor: RSColor.cbtTeal,
+            // currentIndex: controller.currentIndex.value,
+            currentIndex: controller.currentIndex.value > 4 ? 0 : controller.currentIndex.value,
+            backgroundColor: const Color(0xFFFFFFFF),
+            selectedItemColor: RSColor.cbtNewPrimarySoft,
             unselectedItemColor: RSColor.cbtGrey,
-            elevation: 2,
+            elevation: 15,
             type: BottomNavigationBarType.fixed,
             onTap: (index) {
               controller.currentIndex.value = index;
-              controller.isAppbar.value = true;
+              if (index == 2) {
+                controller.isAppbar.value = false;
+              } else {
+                controller.isAppbar.value = true;
+              }
             },
             items: const [
-              BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
+              BottomNavigationBarItem(
+                icon: Icon(Icons.home_filled),
+                label: 'Home',
+              ),
               BottomNavigationBarItem(
                 icon: Icon(Icons.library_books_outlined),
                 label: 'Test',
               ),
+              // BottomNavigationBarItem(
+              //   icon: Icon(Icons.analytics_outlined),
+              //   label: 'Analysis',
+              // ),
               BottomNavigationBarItem(
-                icon: Icon(Icons.analytics_rounded),
-                label: 'Analysis',
+                icon: Icon(Icons.play_circle_outline_rounded),
+                label: 'Shorts',
               ),
               BottomNavigationBarItem(
-                icon: Icon(Icons.lock_open),
+                icon: Icon(Icons.lock_open_rounded),
                 label: 'Unlock',
+              ),
+              BottomNavigationBarItem(
+                icon: Icon(Icons.emoji_events_outlined),
+                label: 'Olympiad',
               ),
             ],
           ),
@@ -220,11 +315,11 @@ class _DashboardMobileViewState extends State<DashboardMobileView> {
           height: 42,
           width: 42,
           decoration: BoxDecoration(
-            color: Colors.white.withOpacity(0.7),
+            color: Color(0xffF2F1F1),
             shape: BoxShape.circle,
           ),
           child: Center(
-            child: Icon(icon, color: const Color(0xff10808C), size: 22),
+            child: Icon(icon, color: const Color(0xff4B5563), size: 22),
           ),
         ),
       ),
@@ -233,8 +328,6 @@ class _DashboardMobileViewState extends State<DashboardMobileView> {
 
   Widget _buildNotificationButton() {
     final notificationController = Get.put(NotificationController());
-
-    // final notificationController = Get.find<NotificationController>();
 
     return Obx(() {
       return InkWell(
@@ -283,7 +376,6 @@ class _DashboardMobileViewState extends State<DashboardMobileView> {
     });
   }
 
-
   Widget _buildHomeBody() {
     return SingleChildScrollView(
       child: Column(
@@ -297,8 +389,8 @@ class _DashboardMobileViewState extends State<DashboardMobileView> {
                 final item = bannerItems[index];
                 return _adsBanner(
                   image: item["image"]!,
-                  title: item["title"]!,
-                  subtitle: item["subtitle"]!,
+                  // title: item["title"]!,
+                  //subtitle: item["subtitle"]!,
                 );
               },
               options: CarouselOptions(
@@ -325,13 +417,58 @@ class _DashboardMobileViewState extends State<DashboardMobileView> {
             ),
           ),
           const SizedBox(height: 14),
+
+          const SizedBox(height: 14),
+
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                RSText(
+                  "Quick Access",
+                  style: PjsStyle.f18_B.styleWith(
+                    fontWeight: FontWeight.w700,
+                   color: RSColor.cbtNewPrimary
+                  ),
+                ),
+                InkWell(
+                  onTap: () {
+                    setState(() {
+                      _showAllQuickAccess = !_showAllQuickAccess;
+                    });
+                  },
+                  child: Row(
+                    children: [
+                      RSText(
+                        _showAllQuickAccess ? "Show Less" : "View All",
+                        style: PjsStyle.f12_B.styleWith(
+                          color: RSColor.cbtNewPrimarySoft,
+                          fontWeight: FontWeight.w400,
+                        ),
+                      ),
+                      const SizedBox(width: 4),
+                      Icon(
+                        _showAllQuickAccess ? Icons.keyboard_arrow_up : Icons.arrow_forward_ios,
+                        size: 14,
+                        color: RSColor.cbtTeal,
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+
           Container(
+            color: Color(0xFFF2F1F1),
             margin: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
             padding: const EdgeInsets.all(8),
             child: GridView.builder(
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
-              itemCount: gridItems.length,
+              //itemCount: gridItems.length,
+              itemCount: _showAllQuickAccess ? gridItems.length : 4,
               gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                 crossAxisCount: 2,
                 crossAxisSpacing: 10,
@@ -382,9 +519,10 @@ class _DashboardMobileViewState extends State<DashboardMobileView> {
                 Expanded(
                   child: RSText(
                     "Premium updates, test offers and important exam alerts will appear here.",
-                    style: TStyle.f12_M.styleWith(
+                    style: PjsStyle.f12_M.styleWith(
                       color: Colors.black.withOpacity(0.70),
                     ),
+                    maxLine: 3,
                   ),
                 ),
               ],
@@ -415,7 +553,12 @@ class _DashboardMobileViewState extends State<DashboardMobileView> {
         transition: Transition.rightToLeft,
         duration: const Duration(milliseconds: 300),
       );
+    } else if (title == "Olympiad") {
+      Get.toNamed(Routes.OLYMPIAD);
     }
+    // else if (title == "Shorts Video") {
+    //   Get.toNamed(Routes.SHORT_VIDEO);
+    // }
   }
 
   Widget dashboardGridCard({
@@ -445,7 +588,7 @@ class _DashboardMobileViewState extends State<DashboardMobileView> {
                 title,
                 maxLine: 3,
                 overflow: TextOverflow.ellipsis,
-                style: TStyle.f14_B.styleWith(
+                style: PjsStyle.f14_B.styleWith(
                   fontWeight: FontWeight.w600,
                   color: const Color(0xff1F1F1F),
                 ),
@@ -518,229 +661,351 @@ class _DashboardMobileViewState extends State<DashboardMobileView> {
     );
   }
 
+
   Widget _buildPremiumDrawer() {
     return Drawer(
+      backgroundColor: Colors.white,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.only(
           topRight: Radius.circular(24),
           bottomRight: Radius.circular(24),
         ),
       ),
-      child: SafeArea(
-        child: Column(
-          children: [
-            Obx(() {
-              final p = controller.profile.value;
-
-              return Container(
+      child: Column(
+        children: [
+          Obx(() {
+            final p = profileController.profile.value;
+            return InkWell(
+              onTap: () {
+                Get.back();
+                Get.toNamed(Routes.USER_PROFILE);
+              },
+              child: Container(
                 width: double.infinity,
-                padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 20),
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    colors: [
-                      RSColor.cbtTeal,
-                      RSColor.cbtGreenAccent.withOpacity(0.75),
-                    ],
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                  ),
-                  borderRadius: const BorderRadius.only(
-                    topRight: Radius.circular(24),
+                decoration: const BoxDecoration(
+                  image: DecorationImage(
+                    image: AssetImage("assets/Images/HeaderSection.png"),
+                    fit: BoxFit.cover,
+                    alignment: Alignment.topCenter,
                   ),
                 ),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    // _buildProfileAvatar(size: 78, iconSize: 32),
-                    CircleAvatar(
-                      radius: 39,
-                      backgroundColor: Colors.white,
-                      child: Icon(
-                        Icons.person,
-                        color: RSColor.cbtTeal,
-                        size: 36,
-                      ),
+                child: SafeArea(
+                  bottom: false,
+                  child: Padding(
+                    padding: const EdgeInsets.only(
+                      left: 20,
+                      right: 20,
+                      top: 24,
+                      bottom: 45,
                     ),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        // Container(
+                        //   padding: const EdgeInsets.all(2),
+                        //   decoration: const BoxDecoration(
+                        //     //color: Colors.white,
+                        //     shape: BoxShape.circle,
+                        //   ),
+                        //   child: CircleAvatar(
+                        //     radius: 32,
+                        //     backgroundColor: Colors.grey.shade200,
+                        //     backgroundImage: p.profileImage.isNotEmpty
+                        //         ? NetworkImage(p.profileImage)
+                        //         : null,
+                        //     child: p.profileImage.isEmpty
+                        //         ? Icon(Icons.person, color: RSColor.cbtTeal, size: 34)
+                        //         : null,
+                        //   ),
+                        // ),
 
-                    const SizedBox(width: 16),
+                        // 👇 YAHAN SE FIX START HAI 👇
+                        FutureBuilder<SharedPreferences>(
+                          future: SharedPreferences.getInstance(),
+                          builder: (context, snapshot) {
+                            Uint8List? localBytes;
+                            if (snapshot.hasData) {
+                              final data = snapshot.data!.getString(
+                                'profile_image_bytes',
+                              );
+                              if (data != null && data.isNotEmpty) {
+                                localBytes = base64Decode(data);
+                              }
+                            }
 
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          RSText(
-                            p.name.isEmpty ? "User" : p.name,
-                            maxLine: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: TStyle.f16_B.styleWith(color: Colors.white),
-                          ),
-                          const SizedBox(height: 5),
-
-                          RSText(
-                            p.email.isEmpty ? "---" : p.email,
-                            maxLine: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: TStyle.f12_S.styleWith(color: Colors.white70),
-                          ),
-                          const SizedBox(height: 5),
-
-                          RSText(
-                            p.phone.isEmpty ? "---" : p.phone,
-                            maxLine: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: TStyle.f12_S.styleWith(color: Colors.white70),
-                          ),
-                          const SizedBox(height: 10),
-
-                          InkWell(
-                              onTap: () {
-                                Get.back();
-                                Get.toNamed(Routes.USER_PROFILE);
-                              },
-                            borderRadius: BorderRadius.circular(8),
-                            child: Container(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 10,
-                                vertical: 6,
+                            return Container(
+                              padding: const EdgeInsets.all(2),
+                              decoration: const BoxDecoration(
+                                color: Colors.white,
+                                shape: BoxShape.circle,
                               ),
-                              decoration: BoxDecoration(
-                                color: Colors.white.withOpacity(0.14),
-                                borderRadius: BorderRadius.circular(8),
-                                border: Border.all(
-                                  color: Colors.white.withOpacity(0.22),
-                                ),
+                              child: CircleAvatar(
+                                radius: 32,
+                                backgroundColor: Colors.grey.shade200,
+                                // Priority 1: Local save ki hui photo, Priority 2: API wali URL
+                                backgroundImage: localBytes != null
+                                    ? MemoryImage(localBytes)
+                                    : (p.profileImage.isNotEmpty
+                                          ? NetworkImage(p.profileImage)
+                                                as ImageProvider
+                                          : null),
+                                child:
+                                    (localBytes == null &&
+                                        p.profileImage.isEmpty)
+                                    ? Icon(
+                                        Icons.person,
+                                        color: RSColor.cbtTeal,
+                                        size: 34,
+                                      )
+                                    : null,
                               ),
-                              child: RSText(
-                                "View Profile",
-                                style: TStyle.f12_B.styleWith(
-                                  fontWeight: FontWeight.w600,
+                            );
+                          },
+                        ),
+                        const SizedBox(width: 14),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              RSText(
+                                p.name.isEmpty ? "User Name" : p.name,
+                                maxLine: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: PjsStyle.f18_B.styleWith(
                                   color: Colors.white,
+                                  fontWeight: FontWeight.w700,
                                 ),
+                              ),
+                              const SizedBox(height: 2),
+                              RSText(
+                                p.email.isEmpty ? "user@example.com" : p.email,
+                                maxLine: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: PjsStyle.f12_M.styleWith(
+                                  color: Colors.white.withOpacity(0.9),
+                                ),
+                              ),
+                              const SizedBox(height: 4),
+                              Row(
+                                children: [
+                                  Icon(
+                                    Icons.phone,
+                                    size: 12,
+                                    color: Colors.white.withOpacity(0.9),
+                                  ),
+                                  const SizedBox(width: 4),
+                                  RSText(
+                                    p.phone.isEmpty ? "---" : p.phone,
+                                    maxLine: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: PjsStyle.f12_M.styleWith(
+                                      color: Colors.white.withOpacity(0.9),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            );
+          }),
+
+          Expanded(
+            child: SingleChildScrollView(
+              physics: const BouncingScrollPhysics(),
+              child: Column(
+                children: [
+                  const SizedBox(height: 16),
+                  _drawerItem(
+                    icon: Icons.home_rounded,
+                    title: "Home",
+                    subtitle: "Dashboard & Overview",
+                    onTap: () {
+                      Get.back();
+                      controller.currentIndex.value = 0;
+                      controller.isAppbar.value = true;
+                    },
+                  ),
+                  _drawerItem(
+                    icon: Icons.description_outlined,
+                    title: "Test",
+                    subtitle: "Attempt Tests & Quizzes",
+                    onTap: () {
+                      Get.back();
+                      controller.currentIndex.value = 1;
+                      controller.isAppbar.value = true;
+                    },
+                  ),
+                  // _drawerItem(
+                  //   icon: Icons.bar_chart_rounded,
+                  //   title: "Analysis",
+                  //   subtitle: "Performance & Reports",
+                  //   onTap: () {
+                  //     Get.back();
+                  //     controller.currentIndex.value = 2;
+                  //     controller.isAppbar.value = true;
+                  //   },
+                  // ),
+                  _drawerItem(
+                    icon: Icons.bar_chart_rounded,
+                    title: "Analysis",
+                    subtitle: "Performance & Reports",
+                    onTap: () {
+                      Get.back();
+                      controller.currentIndex.value = 5;
+                      controller.isAppbar.value = true;
+                    },
+                  ),
+
+                  _drawerItem(
+                    icon: Icons.lock_open_rounded,
+                    title: "Unlock",
+                    subtitle: "Unlock Tests & Courses",
+                    onTap: () {
+                      Get.back();
+                      controller.currentIndex.value = 3;
+                      controller.isAppbar.value = true;
+                    },
+                  ),
+
+                  _drawerItem(
+                    icon: Icons.emoji_events_outlined,
+                    title: "Olympiad",
+                    subtitle: "Challenge Your Knowledge",
+                    onTap: () {
+                      Get.back();
+                      controller.currentIndex.value = 4;
+                      controller.isAppbar.value = true;
+                    },
+                  ),
+                  const SizedBox(height: 12),
+
+                  Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 8,
+                    ),
+                    child: Image.asset(
+                      "assets/Images/PromoCard.png",
+                      fit: BoxFit.contain,
+                      width: double.infinity,
+                    ),
+                  ),
+
+                  Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 12,
+                    ),
+                    child: InkWell(
+                      borderRadius: BorderRadius.circular(16),
+                      onTap: () {
+                        controller.showLogoutDialog(
+                          onConfirm: () async {
+                            try {
+                              await prefHandler.clearPref();
+                              await prefHandler.setLogIn(false);
+                              Get.offAllNamed(Routes.SPLASH);
+                            } catch (e) {
+                              await prefHandler.clearPref();
+                              await prefHandler.setLogIn(false);
+                              Get.offAllNamed(Routes.REGISTER);
+                            }
+                          },
+                        );
+                      },
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 16,
+                          vertical: 14,
+                        ),
+                        decoration: BoxDecoration(
+                          color: const Color(0xFFFFF0F0),
+                          borderRadius: BorderRadius.circular(16),
+                        ),
+                        child: Row(
+                          children: [
+                            Container(
+                              height: 42,
+                              width: 42,
+                              decoration: BoxDecoration(
+                                color: Colors.white,
+                                borderRadius: BorderRadius.circular(12),
+                              ),
+                              child: const Icon(
+                                Icons.exit_to_app_rounded,
+                                color: Color(0xFFFF4D4D),
+                                size: 22,
                               ),
                             ),
-                          ),
-                        ],
+                            const SizedBox(width: 16),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  RSText(
+                                    "Logout",
+                                    style: PjsStyle.f16_B.styleWith(
+                                      fontWeight: FontWeight.w700,
+                                      color: const Color(
+                                        0xFFFF4D4D,
+                                      ), // Bold Red Text
+                                    ),
+                                  ),
+                                  const SizedBox(height: 2),
+                                  RSText(
+                                    "Logout from your account",
+                                    style: PjsStyle.f12_M.styleWith(
+                                      color: const Color(
+                                        0xFFFF4D4D,
+                                      ).withOpacity(0.8),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            const Icon(
+                              Icons.arrow_forward_ios,
+                              size: 16,
+                              color: Color(0xFFFF4D4D),
+                            ), // Red Arrow
+                          ],
+                        ),
                       ),
                     ),
-                  ],
-                ),
-              );
-            }),
+                  ),
 
-            const SizedBox(height: 12),
-
-            _drawerItem(
-              icon: Icons.home,
-              title: "Home",
-              onTap: () {
-                Get.back();
-                controller.currentIndex.value = 0;
-              },
-            ),
-
-            _drawerItem(
-              icon: Icons.library_books_outlined,
-              title: "Test",
-              onTap: () {
-                Get.back();
-                controller.currentIndex.value = 1;
-              },
-            ),
-
-            _drawerItem(
-              icon: Icons.analytics_rounded,
-              title: "Analysis",
-              onTap: () {
-                Get.back();
-                controller.currentIndex.value = 2;
-              },
-            ),
-
-            _drawerItem(
-              icon: Icons.lock_open,
-              title: "Unlock",
-              onTap: () {
-                Get.back();
-                controller.currentIndex.value = 3;
-              },
-            ),
-
-            const Spacer(),
-
-            Padding(
-              padding: const EdgeInsets.all(12),
-              child: Container(
-                decoration: BoxDecoration(
-                  color: Colors.red.withOpacity(0.08),
-                  borderRadius: BorderRadius.circular(14),
-                ),
-                child: ListTile(
-                  leading: const Icon(Icons.logout, color: Colors.red),
-                  title: RSText(
-                    "Logout",
-                    style: TStyle.f14_M.styleWith(
-                      color: Colors.red,
-                      fontWeight: FontWeight.w600,
+                  // --- 5. FOOTER (Rank Crackers Logo) ---
+                  Container(
+                    padding: const EdgeInsets.only(top: 20, bottom: 30),
+                    alignment: Alignment.center,
+                    child: Column(
+                      children: [
+                        Image.asset(
+                          "assets/Images/logo2.png",
+                          height: 45,
+                          fit: BoxFit.contain,
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          'version 1.0.0',
+                          style: PjsStyle.f10_M.styleWith(
+                            color: Colors.grey.shade500,
+                          ),
+                        ),
+                      ],
                     ),
                   ),
-                  onTap: () {
-                    controller.showLogoutDialog(
-                      onConfirm: () async {
-                        try {
-                          await prefHandler.clearPref();
-                          await prefHandler.setLogIn(false);
-                          Get.offAllNamed(Routes.SPLASH);
-                        } catch (e) {
-                          await prefHandler.clearPref();
-                          await prefHandler.setLogIn(false);
-                          Get.offAllNamed(Routes.REGISTER);
-                        }
-                      },
-                    );
-                  },
-                ),
+                ],
               ),
             ),
-
-            ListTile(
-              leading: Container(
-                height: 50,
-                width: 50,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(12),
-                  border: Border.all(width: 1, color: RSColor.cbtTeal),
-                ),
-                child: Padding(
-                  padding: const EdgeInsets.only(bottom: 4, left: 3, right: 3),
-                  child: Image.asset(
-                    "assets/Images/logo2.png",
-                    fit: BoxFit.cover,
-                  ),
-                ),
-              ),
-              title: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 8),
-                child: RSText(
-                  'Rank Crackers',
-                  style: TStyle.f14_M.styleWith(
-                    fontWeight: FontWeight.w600,
-                    color: RSColor.cbtBlack.withOpacity(.8),
-                  ),
-                ),
-              ),
-              subtitle: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 8),
-                child: Text(
-                  'version 1.0.0',
-                  style: TStyle.f12_M.styleWith(
-                    fontWeight: FontWeight.w600,
-                    color: RSColor.cbtBlack.withOpacity(.8),
-                  ),
-                ),
-              ),
-            ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
@@ -748,97 +1013,189 @@ class _DashboardMobileViewState extends State<DashboardMobileView> {
   Widget _drawerItem({
     required IconData icon,
     required String title,
+    required String subtitle,
     required VoidCallback onTap,
   }) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
       child: InkWell(
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(16),
         onTap: onTap,
         child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
           decoration: BoxDecoration(
-            color: Colors.grey.shade100,
-            borderRadius: BorderRadius.circular(14),
+            color: Colors.white, // Card is white
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(
+              color: Colors.grey.shade200,
+              width: 1.5,
+            ), // Subtle border
           ),
           child: Row(
             children: [
               Container(
-                height: 38,
-                width: 38,
+                height: 42,
+                width: 42,
                 decoration: BoxDecoration(
-                  color: RSColor.primaryColor.withOpacity(0.12),
-                  borderRadius: BorderRadius.circular(10),
+                  color: const Color(
+                    0xFFEEFFF9,
+                  ), // Light Mint background for icon
+                  borderRadius: BorderRadius.circular(12),
                 ),
-                child: Icon(icon, color: RSColor.primaryColor, size: 20),
+                child: Icon(icon, color: RSColor.cbtTeal, size: 22),
               ),
-              const SizedBox(width: 12),
+              const SizedBox(width: 16),
               Expanded(
-                child: RSText(
-                  title,
-                  style: TStyle.f14_M.styleWith(fontWeight: FontWeight.w600),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    RSText(
+                      title,
+                      style: PjsStyle.f16_B.styleWith(
+                        fontWeight: FontWeight.w800,
+                        color: const Color(0xff1F2937),
+                        fontFamily: "Montserrat",
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    RSText(
+                      subtitle,
+                      style: PjsStyle.f12_M.styleWith(
+                        color: Colors.grey.shade500,
+                      ),
+                    ),
+                  ],
                 ),
               ),
-              const Icon(Icons.arrow_forward_ios, size: 14, color: Colors.grey),
+              const Icon(Icons.arrow_forward_ios, size: 16, color: Colors.grey),
             ],
           ),
         ),
       ),
     );
   }
-
 }
+
+// Widget _adsBanner({required String image, String? title, String? subtitle}) {
+//   return Container(
+//     width: double.infinity,
+//     margin: const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
+//     decoration: BoxDecoration(
+//       borderRadius: BorderRadius.circular(18),
+//       boxShadow: [
+//         BoxShadow(
+//           color: Colors.black.withOpacity(0.15),
+//          // blurRadius: 12,
+//           offset: const Offset(0, 6),
+//         ),
+//       ],
+//     ),
+//     child: ClipRRect(
+//       borderRadius: BorderRadius.circular(18),
+//       child: Stack(
+//         children: [
+//           Positioned.fill(child: Image.asset(image, width: double.infinity,
+//             height: double.infinity,fit: BoxFit.fill,)),
+//           Positioned.fill(
+//             child: Container(
+//               decoration: BoxDecoration(
+//                 gradient: LinearGradient(
+//                   colors: [Colors.black.withOpacity(0.4), Colors.transparent],
+//                   begin: Alignment.bottomLeft,
+//                   end: Alignment.topRight,
+//                 ),
+//               ),
+//             ),
+//           ),
+//           if (title != null)
+//             Positioned(
+//               left: 16,
+//               bottom: 16,
+//               right: 16,
+//               child: Column(
+//                 crossAxisAlignment: CrossAxisAlignment.start,
+//                 children: [
+//                   RSText(
+//                     title,
+//                     style: PjsStyle.f18_B.styleWith(
+//                       color: Colors.white,
+//                       fontWeight: FontWeight.w700,
+//                     ),
+//                   ),
+//                   if (subtitle != null) ...[
+//                     const SizedBox(height: 4),
+//                     RSText(
+//                       subtitle,
+//                       style: PjsStyle.f12_M.styleWith(
+//                         color: Colors.white.withOpacity(0.9),
+//                       ),
+//                     ),
+//                   ],
+//                 ],
+//               ),
+//             ),
+//         ],
+//       ),
+//     ),
+//   );
+// }
 
 Widget _adsBanner({required String image, String? title, String? subtitle}) {
   return Container(
-    margin: const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
+    width: double.infinity,
+    margin: const EdgeInsets.symmetric(horizontal: 4, vertical: 6),
     decoration: BoxDecoration(
       borderRadius: BorderRadius.circular(18),
       boxShadow: [
         BoxShadow(
-          color: Colors.black.withOpacity(0.15),
-          blurRadius: 12,
-          offset: const Offset(0, 6),
+          color: Colors.black.withOpacity(0.12),
+          blurRadius: 8,
+          offset: const Offset(0, 4),
         ),
       ],
     ),
     child: ClipRRect(
       borderRadius: BorderRadius.circular(18),
       child: Stack(
+        fit: StackFit.expand,
         children: [
-          Positioned.fill(child: Image.asset(image, fit: BoxFit.cover)),
-          Positioned.fill(
-            child: Container(
+          // 1. Base Image
+          Image.asset(image, fit: BoxFit.fill),
+
+          if (title != null || subtitle != null)
+            Container(
               decoration: BoxDecoration(
                 gradient: LinearGradient(
-                  colors: [Colors.black.withOpacity(0.4), Colors.transparent],
+                  colors: [Colors.black.withOpacity(0.65), Colors.transparent],
                   begin: Alignment.bottomLeft,
                   end: Alignment.topRight,
                 ),
               ),
             ),
-          ),
-          if (title != null)
+
+          if (title != null || subtitle != null)
             Positioned(
               left: 16,
               bottom: 16,
               right: 16,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
                 children: [
-                  RSText(
-                    title,
-                    style: TStyle.f18_B.styleWith(
-                      color: Colors.white,
-                      fontWeight: FontWeight.w700,
+                  if (title != null)
+                    RSText(
+                      title,
+                      style: PjsStyle.f18_B.styleWith(
+                        color: Colors.white,
+                        fontWeight: FontWeight.w800,
+                      ),
                     ),
-                  ),
                   if (subtitle != null) ...[
                     const SizedBox(height: 4),
                     RSText(
                       subtitle,
-                      style: TStyle.f12_M.styleWith(
-                        color: Colors.white.withOpacity(0.9),
+                      style: PjsStyle.f12_M.styleWith(
+                        color: Colors.white.withOpacity(0.95),
                       ),
                     ),
                   ],

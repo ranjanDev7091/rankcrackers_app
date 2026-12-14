@@ -53,26 +53,17 @@ class _MyAppState extends State<MyApp> {
 
   NotificationService notificationService = NotificationService();
 
- // @override
-  // void initState() {
-  //   super.initState();
-  //   notificationService.requestPermission();
-  //   notificationService.initLocalNotification(context);
-  //   notificationService.initFirebase(context);
-  //   notificationService.setupInteractMessage(context);
-  //   notificationService.getToken();
-  //   getServerKey.getServerKeyToken();
-  // }
-
-  @override
+ @override
   void initState() {
     super.initState();
+    notificationService.requestPermission();
     notificationService.initLocalNotification(context);
     notificationService.initFirebase(context);
     notificationService.setupInteractMessage(context);
-
+    notificationService.getToken();
     getServerKey.getServerKeyToken();
   }
+
 
   @override
   Widget build(BuildContext context) {

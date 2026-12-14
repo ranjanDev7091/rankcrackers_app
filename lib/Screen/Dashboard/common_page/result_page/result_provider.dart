@@ -71,7 +71,6 @@ class ResultProvider {
       data: {
 
         "PR_TOKEN": token,
-
         "PR_TEST_ID": testId,
 
       },

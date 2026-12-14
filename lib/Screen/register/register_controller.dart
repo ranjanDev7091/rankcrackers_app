@@ -33,6 +33,7 @@ import '../../widget/styles/rs_style.dart';
 class RegisterController extends GetxController
     with GetSingleTickerProviderStateMixin {
   RxBool isLoading = false.obs;
+  RxBool isBackLogin = false.obs;
   TextEditingController companyCodeController = TextEditingController();
   TextEditingController userNameController = TextEditingController();
   TextEditingController emailController = TextEditingController();
@@ -128,6 +129,7 @@ class RegisterController extends GetxController
 
     characterOpacity = List.generate(charCount, (_) => 0.0.obs);
   }
+
 
   // Animate each character's position and fade-in effect with delay
   void animateCharacters(List<Offset> finalPositions) async {
@@ -412,6 +414,7 @@ class RegisterController extends GetxController
 
   // for responsiveness
   var layout = ResponsiveLayout.sm.obs;
+
 
   void updateLayout(double width) {
     if (width <= 576) {

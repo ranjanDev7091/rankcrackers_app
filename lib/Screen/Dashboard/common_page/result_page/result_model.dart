@@ -3,6 +3,7 @@ class ResultModel {
   final int totalQuestions;
   final double totalMarks;
   final int attemptedQuestions;
+  final int reAttemptedCount;
   final int correctAnswers;
   final int wrongAnswers;
   final double marksObtained;
@@ -23,6 +24,7 @@ class ResultModel {
     required this.totalQuestions,
     required this.totalMarks,
     required this.attemptedQuestions,
+    required this.reAttemptedCount,
     required this.correctAnswers,
     required this.wrongAnswers,
     required this.marksObtained,
@@ -45,6 +47,8 @@ class ResultModel {
       totalQuestions: json["PR_TOTAL_QUESTIONS"] ?? 0,
       totalMarks: (json["PR_TOTAL_MARKS"] ?? 0).toDouble(),
       attemptedQuestions: json["PR_ATTEMPTED_QUESTIONS"] ?? 0,
+      //reAttemptedCount: json["PR_RE_ATTEMPTED"] ?? 0,
+      reAttemptedCount: json["PR_ATTEMPT_TEST"] ?? 0,
       correctAnswers: json["PR_CORRECT_ANSWERS"] ?? 0,
       wrongAnswers: json["PR_WRONG_ANSWERS"] ?? 0,
       marksObtained: (json["PR_MARKS_OBTAINED"] ?? 0).toDouble(),

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:flutter_widget_from_html/flutter_widget_from_html.dart';
+import 'package:rank_crackers/constants/rs_c.dart';
 
 import 'solution_controller.dart';
 
@@ -14,19 +15,19 @@ class SolutionView extends GetView<SolutionController> {
 
       appBar: AppBar(
         elevation: 0,
-        backgroundColor: const Color(0xff10808C),
+        backgroundColor:RSColor.cbtNewPrimary.withOpacity(0.4),
         centerTitle: true,
         title: const Text(
           "Solution",
           style: TextStyle(
-            color: Colors.white,
+            color: Colors.black,
             fontWeight: FontWeight.bold,
           ),
         ),
         leading: IconButton(
           icon: const Icon(
             Icons.arrow_back_ios_new_rounded,
-            color: Colors.white,
+            color: Colors.black,
           ),
           onPressed: () {
             _showExitBottomSheet(context);
@@ -41,7 +42,7 @@ class SolutionView extends GetView<SolutionController> {
                 controller.isBookmarked()
                     ? Icons.bookmark
                     : Icons.bookmark_border,
-                color: Colors.white,
+                color: Colors.black,
               ),
             );
           }),
@@ -50,7 +51,7 @@ class SolutionView extends GetView<SolutionController> {
             onPressed: controller.reportQuestion,
             icon: const Icon(
               Icons.flag_outlined,
-              color: Colors.white,
+              color: Colors.black,
             ),
           ),
 
@@ -75,16 +76,11 @@ class SolutionView extends GetView<SolutionController> {
 
               children: [
 
-                /// Progress
-
                 Container(
                   color: Colors.white,
                   padding: const EdgeInsets.all(15),
-
                   child: Row(
-
                     children: [
-
                       CircleAvatar(
                         radius: 18,
                         backgroundColor: const Color(0xff10808C),
@@ -95,7 +91,6 @@ class SolutionView extends GetView<SolutionController> {
                       ),
 
                       const SizedBox(width: 12),
-
                       Expanded(
 
                         child: Column(
@@ -506,7 +501,7 @@ class SolutionView extends GetView<SolutionController> {
                           height: 50,
                           width: 50,
                           decoration: BoxDecoration(
-                            color: const Color(0xff10808C),
+                            color: RSColor.cbtNewPrimary.withOpacity(0.8),
                             borderRadius: BorderRadius.circular(12),
                           ),
                           child: const Icon(
@@ -759,7 +754,7 @@ void _showExitBottomSheet(BuildContext context) {
                   Expanded(
                     child: ElevatedButton(
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xff10808C),
+                        backgroundColor: RSColor.error.withOpacity(0.6),
                         minimumSize: const Size.fromHeight(52),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(14),
@@ -769,7 +764,7 @@ void _showExitBottomSheet(BuildContext context) {
                         Get.back(); // BottomSheet
 
                         Future.delayed(const Duration(milliseconds: 100), () {
-                          Get.back(); // Solution Page
+                          Get.back();
                         });
                       },
                       child: const Text(

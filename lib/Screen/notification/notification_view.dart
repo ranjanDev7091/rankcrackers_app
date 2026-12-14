@@ -21,7 +21,7 @@ class NotificationsViewState extends GetView<NotificationController> {
     return Scaffold(
         backgroundColor: RSColor.white.withOpacity(.95),
         appBar: AppBar(
-            backgroundColor: Colors.teal.withOpacity(0.5),
+            backgroundColor:RSColor.cbtNewPrimary.withOpacity(0.4),
             automaticallyImplyLeading: false,
             title: Text("Notifications",
                 style: TStyle.f20_R.styleWith(
